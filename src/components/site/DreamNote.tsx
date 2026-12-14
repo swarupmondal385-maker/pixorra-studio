@@ -30,9 +30,9 @@ export function DreamNote() {
         ))}
       </div>
 
-      <div className="relative mx-auto max-w-2xl px-4 py-16 md:py-28">
-        <OSWindow title="the-dream.txt" bar="bg-white">
-          <div className="space-y-4 bg-white/95 p-5 text-lg leading-relaxed text-ink/80 md:p-9 md:text-2xl md:leading-relaxed">
+      <div className="relative mx-auto max-w-2xl px-6 py-20 md:py-28">
+        <OSWindow title="the-dream.txt" bar="bg-white" className="[&>div]:bg-white/60">
+          <div className="space-y-4 bg-white/80 p-5 backdrop-blur-[3px] text-lg leading-relaxed text-ink/80 md:p-9 md:text-2xl md:leading-relaxed">
             <p className="font-display font-bold text-ink">Here’s the thing.</p>
             <p>
               Everyone has the same tools now. The same AI, the same website builders, the same apps.

@@ -52,11 +52,11 @@ export function ToyDesk() {
 
       <div className="toy-desk relative mx-3 mt-7 h-[300px] overflow-hidden rounded-[1.6rem] border-2 border-ink shadow-[6px_6px_0_0_#111] md:mx-auto md:mt-10 md:h-[380px] md:max-w-5xl md:rounded-[2rem]">
         {/* phone */}
-        <RetroPhone className="absolute left-[6%] top-[9%] w-[64px] md:left-[9%] md:top-[12%] md:w-[84px]" style={{ zIndex: 3 }} />
+        <RetroPhone className="absolute left-[6%] top-[9%] w-[72px] md:left-[9%] md:top-[12%] md:w-[84px]" style={{ zIndex: 3 }} />
         <Label className="left-[3%] top-[62%] -rotate-3 md:left-[7%] md:top-[64%]">press &amp; hold ♪</Label>
 
         {/* plant */}
-        <GrowPlant className="absolute left-[33%] top-[22%] w-[62px] md:left-[34%] md:top-[24%] md:w-[90px]" style={{ zIndex: 3 }} />
+        <GrowPlant className="absolute left-[33%] top-[22%] w-[72px] md:left-[34%] md:top-[24%] md:w-[90px]" style={{ zIndex: 3 }} />
         <Label className="left-[28%] top-[62%] rotate-2 md:left-[32%] md:top-[64%]">tap to water</Label>
 
         {/* tv */}

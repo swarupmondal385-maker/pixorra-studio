@@ -225,10 +225,13 @@ export function PricingKree8() {
             see it before you pay ✌️
           </div>
         </Draggable>
-        <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_0_rgba(17,17,17,0.35)] md:text-5xl">
+        <h2
+          className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-white drop-shadow-[0_3px_0_#111] md:text-5xl"
+          style={{ WebkitTextStroke: "1.5px #111", paintOrder: "stroke fill" }}
+        >
           Pixorra, your way.
         </h2>
-        <p className="mt-2 text-base font-semibold text-white/90 md:text-lg">
+        <p className="mt-3 inline-block rounded-full bg-[#0b4f8a]/45 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-[2px] md:text-lg">
           Pay once for the website. Add content when you’re ready.
         </p>
       </div>
