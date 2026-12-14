@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -205,7 +205,7 @@ function Hero() {
             alt=""
             aria-hidden
             loading="lazy"
-            className="pointer-events-none absolute -top-[5.5rem] left-5 z-10 w-24 drop-shadow-[3px_3px_0_rgba(17,17,17,0.85)]"
+            className="pointer-events-none absolute -top-[6.6rem] right-16 z-10 w-24 drop-shadow-[3px_3px_0_rgba(17,17,17,0.85)]"
           />
           <div className="relative rounded-[2rem] border-2 border-ink bg-cream p-6 pt-7 shadow-pixel">
             <div className="flex items-center justify-between">
@@ -541,8 +541,12 @@ function Forms() {
 }
 
 function Done({ title, text, wa }: { title: string; text: string; wa: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, []);
   return (
-    <div className="py-6 text-center" role="status">
+    <div ref={ref} className="py-6 text-center" role="status">
       <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-yellow-cta shadow-pixel">
         <PartyPopper className="h-7 w-7 text-ink" />
       </span>
