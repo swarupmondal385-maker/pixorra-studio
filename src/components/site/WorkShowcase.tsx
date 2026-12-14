@@ -92,7 +92,7 @@ export function WorkShowcase() {
   const host = demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <section id="work" className="bg-dotgrid py-24 md:py-32">
+    <section id="work" className="bg-dotgrid py-14 md:py-32">
       <div className="reveal mx-auto max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">
         <p>
           Every business is different. A café doesn’t sell like a clinic, a coaching centre doesn’t
@@ -104,7 +104,7 @@ export function WorkShowcase() {
         </p>
       </div>
 
-      <div className="reveal mx-auto mt-12 max-w-5xl px-3 md:px-8">
+      <div className="reveal mx-auto mt-8 max-w-5xl px-3 md:mt-12 md:px-8">
         <div className="rounded-[1.75rem] border-2 border-ink bg-[linear-gradient(135deg,#ffe4f1,#fff7d6_40%,#dff9ff)] p-3 shadow-pixel md:p-6">
           {/* Browser frame */}
           <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-white">
@@ -124,7 +124,7 @@ export function WorkShowcase() {
                 Open <ExternalLink className="h-3 w-3" />
               </a>
             </div>
-            <div className="relative aspect-[4/5] sm:aspect-[16/10]">
+            <div className="relative aspect-square sm:aspect-[16/10]">
               <iframe
                 key={demo.url}
                 src={demo.url}
@@ -201,7 +201,7 @@ export function WorkShowcase() {
         </div>
 
         {/* Category tabs (kree8 icon row) */}
-        <div role="tablist" className="mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-[1.6rem] border-2 border-ink bg-white/75 px-3 pb-2 pt-3 shadow-[4px_4px_0_0_#111] backdrop-blur md:gap-3 md:px-5">
+        <div role="tablist" className="mx-auto mt-6 flex w-fit max-w-full flex-nowrap gap-1 overflow-x-auto rounded-[1.6rem] border-2 border-ink bg-white/75 px-2 pb-2 pt-3 shadow-[4px_4px_0_0_#111] backdrop-blur [scrollbar-width:none] md:mt-8 md:gap-3 md:px-5">
           {CATS.map(({ id, label, icon: Icon, tint }) => {
             const on = id === cat;
             return (
@@ -214,10 +214,10 @@ export function WorkShowcase() {
                   setIdx(0);
                   setLive(false);
                 }}
-                className="group flex w-20 flex-col items-center gap-2 md:w-24"
+                className="group flex w-[4.25rem] shrink-0 flex-col items-center gap-1.5 md:w-24"
               >
                 <span
-                  className={`grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink transition-all ${tint} ${
+                  className={`grid h-12 w-12 place-items-center rounded-2xl border-2 border-ink transition-all md:h-14 md:w-14 ${tint} ${
                     on ? "-translate-y-1 shadow-pixel" : "group-hover:-translate-y-0.5"
                   }`}
                 >

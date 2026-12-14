@@ -69,7 +69,7 @@ export function ProcessFlow() {
   const Icon = cur.icon;
 
   return (
-    <section id="process" ref={root} className="bg-cream py-20 md:py-28">
+    <section id="process" ref={root} className="bg-dotgrid py-14 md:py-28">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         <div className="flex items-center gap-3">
           <span className="os-kicker">

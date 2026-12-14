@@ -1,3 +1,4 @@
+import { Draggable } from "./Draggable";
 import { useState } from "react";
 import { Check, Clock, Crown, Gift, MessageCircle, Minus, Plus, ShieldCheck } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
@@ -201,7 +202,7 @@ export function PricingKree8() {
   const monthly = videos * 1000 - 1;
 
   return (
-    <section id="pricing" className="relative bg-background py-20 md:py-32">
+    <section id="pricing" className="bg-dotgrid relative py-14 md:py-32">
       <div className="reveal mx-auto max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl md:leading-relaxed">
         <p>Okay, so you’ve probably seen enough by now.</p>
         <p className="mt-6">
@@ -214,10 +215,14 @@ export function PricingKree8() {
         </p>
       </div>
 
-      <div className="sky-panel relative mx-2 mt-14 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-24 pt-10 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-32 md:pt-14">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[url('/footer/hill.webp')] bg-[length:auto_100%] bg-bottom bg-repeat-x opacity-90" />
+      <div className="sky-panel relative mx-2 mt-10 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-10 pt-9 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-16 md:pt-14">
       <div className="reveal relative mx-auto max-w-4xl px-5 text-center md:px-8">
         <span className="os-kicker">Pricing</span>
+        <Draggable className="absolute -top-2 right-3 hidden sm:block md:right-8" style={{ zIndex: 5 }}>
+          <div className="rotate-6 rounded-full border-2 border-ink bg-pixel-yellow px-3 py-1.5 font-hand text-lg leading-none text-ink shadow-[3px_3px_0_0_#111]">
+            see it before you pay ✌️
+          </div>
+        </Draggable>
         <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_0_rgba(17,17,17,0.35)] md:text-5xl">
           Pixorra, your way.
         </h2>
@@ -245,7 +250,7 @@ export function PricingKree8() {
       <div className="relative mx-auto mt-8 max-w-4xl space-y-10 px-3 md:space-y-14 md:px-8">
         {/* Development package */}
         <div className="reveal relative">
-          <Glow tone="pink" />
+          
           <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[6px_6px_0_0_#111]">
             <div className="flex h-8 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
               <span className="os-dot bg-pixel-pink" />
@@ -390,7 +395,7 @@ export function PricingKree8() {
 
         {/* Social media content */}
         <div className="reveal relative">
-          <Glow tone="lime" />
+          
           <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[6px_6px_0_0_#111]">
             <div className="flex h-8 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
               <span className="os-dot bg-pixel-pink" />
@@ -478,7 +483,7 @@ export function PricingKree8() {
 
       </div>
 
-      <div className="reveal mx-auto mt-14 max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">
+      <div className="reveal mx-auto mt-10 max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:mt-14 md:text-2xl">
         <p className="font-semibold text-ink">Still in doubt?</p>
         <p className="mt-2">Maybe our clients can help you decide.</p>
       </div>

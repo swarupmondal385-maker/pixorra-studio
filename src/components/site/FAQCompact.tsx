@@ -26,7 +26,7 @@ const FAQS: [string, string][] = [
 export function FAQCompact() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="bg-background py-16 md:py-24">
+    <section id="faq" className="bg-dotgrid py-12 md:py-24">
       <div className="mx-auto grid max-w-5xl gap-6 px-5 md:gap-10 md:grid-cols-[0.9fr_1.1fr] md:px-10">
         <div className="md:sticky md:top-10 md:self-start">
           <div className="flex items-center gap-3">

@@ -3,7 +3,7 @@ import { ArrowUpRight, BadgeCheck, Landmark } from "lucide-react";
 /** Goodwill: the government university project, on its own. */
 export function TrustedBy() {
   return (
-    <section className="relative bg-background py-20 md:py-28">
+    <section className="bg-dotgrid relative py-12 md:py-28">
       <div className="reveal mx-auto flex max-w-4xl items-center gap-3 px-5 md:px-8">
         <span className="os-kicker">
           Trusted by

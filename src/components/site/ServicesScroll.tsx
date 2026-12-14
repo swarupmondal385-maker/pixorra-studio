@@ -158,7 +158,7 @@ export function ServicesScroll() {
   );
 
   return (
-    <section id="services" ref={section} className="relative bg-background lg:h-[210vh]">
+    <section id="services" ref={section} className="bg-dotgrid relative lg:h-[210vh]">
       {/* Desktop pinned stage */}
       <div className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-center lg:overflow-hidden">
         {header}
@@ -194,7 +194,7 @@ export function ServicesScroll() {
       </div>
 
       {/* Phone / tablet swipe */}
-      <div className="py-20 md:py-28 lg:hidden">
+      <div className="py-12 md:py-28 lg:hidden">
         {header}
         <div
           ref={rail}

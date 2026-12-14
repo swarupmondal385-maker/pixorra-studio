@@ -258,7 +258,7 @@ export function StoryCollage() {
               </span>
             </div>
           </div>
-          <span className="mt-2.5 block text-center font-hand text-lg text-ink">
+          <span className="mt-2.5 block pb-4 text-center font-hand text-lg text-ink">
             Reels that get calls
           </span>
           <Hint />

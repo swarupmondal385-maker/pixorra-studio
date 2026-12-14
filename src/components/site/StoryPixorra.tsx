@@ -2,7 +2,7 @@ import { MarkerHighlight } from "./MarkerHighlight";
 import { StoryCollage } from "./StoryCollage";
 
 const Label = ({ children }: { children: string }) => (
-  <div className="reveal mx-auto mt-20 flex max-w-4xl items-center gap-3 px-5 md:mt-28 md:px-8">
+  <div className="reveal mx-auto mt-12 flex max-w-4xl items-center gap-3 px-5 md:mt-28 md:px-8">
     <span className="os-kicker">
       {children}
     </span>
@@ -14,7 +14,7 @@ const LETTERS = "SCATTERED".split("");
 /** kree8-style storytelling block, told in Pixorra's voice. */
 export function StoryPixorra() {
   return (
-    <section id="story" className="relative bg-background pb-24 pt-4 md:pb-32">
+    <section id="story" className="bg-dotgrid relative pb-14 pt-4 md:pb-32">
       <div className="reveal mx-auto max-w-2xl px-5 pt-16 text-xl leading-relaxed text-ink/80 md:pt-24 md:text-2xl md:leading-relaxed">
         <p>
           You started your business with a dream.... Great service, happy customers, a name people

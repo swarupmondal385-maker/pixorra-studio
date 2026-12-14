@@ -1,3 +1,4 @@
+import { Draggable } from "./Draggable";
 import { ArrowRight, Play } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { MarkerHighlight } from "./MarkerHighlight";
@@ -6,8 +7,8 @@ import { Signature } from "./Signature";
 const TEAM = [
   {
     name: "Swarup",
-    role: "founder and CEO",
-    title: "Founder & CEO, Pixorra Studio",
+    role: "CEO",
+    title: "CEO, Pixorra Studio",
     short: "CEO",
     photo: "/founder-swarup.webp",
     tag: "bg-pixel-pink",
@@ -22,10 +23,10 @@ const TEAM = [
   },
 ];
 
-/** kree8-style final note, signed by the founder and the CTO. */
+/** kree8-style final note, signed by the CEO and the CTO. */
 export function FinalNote() {
   return (
-    <section className="bg-dotgrid relative overflow-hidden pb-24 pt-20 md:pb-32 md:pt-28">
+    <section className="bg-dotgrid relative overflow-hidden pb-16 pt-12 md:pb-32 md:pt-28">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-pixel-pink/15 blur-3xl"
@@ -37,7 +38,7 @@ export function FinalNote() {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
-      <div className="relative mx-auto mt-10 max-w-4xl px-5 md:px-8">
+      <div className="relative mx-auto mt-6 max-w-4xl px-3 sm:px-5 md:mt-10 md:px-8">
         <div className="reveal relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-[#fffdf7] shadow-[7px_7px_0_0_#111]">
         <div className="flex h-9 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
           <span className="os-dot bg-pixel-pink" />
@@ -45,7 +46,12 @@ export function FinalNote() {
           <span className="os-dot bg-pixel-green" />
           <span className="mx-auto pr-12 font-mono text-xs font-semibold text-ink/55">a-note-from-us.txt</span>
         </div>
-        <div className="relative max-w-2xl px-5 py-8 text-xl leading-relaxed text-ink/80 sm:px-8 md:px-12 md:py-12 md:text-2xl md:leading-relaxed">
+        <Draggable className="absolute right-4 top-14 hidden sm:block md:right-8 md:top-16" style={{ zIndex: 5 }}>
+          <div className="-rotate-6 rounded-md border-2 border-ink bg-[#d9fdd3] px-3 py-2 font-hand text-lg leading-tight text-ink shadow-[3px_3px_0_0_#111]">
+            made with ♥<br />in Kolkata
+          </div>
+        </Draggable>
+        <div className="relative max-w-2xl px-5 py-7 text-lg leading-relaxed text-ink/80 sm:px-8 md:px-12 md:py-12 md:text-2xl md:leading-relaxed">
           <p>Thanks for reading this far. One last thing...</p>
           <p className="mt-6">
             Pixorra is for owners who care about how people see their business, and who know that

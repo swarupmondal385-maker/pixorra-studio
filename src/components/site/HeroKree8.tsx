@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { OSWindow } from "@/components/site/OSWindow";
+import { Draggable } from "@/components/site/Draggable";
 
 /** kree8-style hero: one confident hook, two CTAs, a big video right under it. */
 export function HeroKree8() {
@@ -49,9 +50,10 @@ export function HeroKree8() {
   return (
     <section id="top" className="bg-dotgrid relative overflow-hidden">
       <MenuBar />
+      <DesktopMobile />
       <Desktop />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-14 md:px-10 md:pt-24 lg:max-w-[46rem] xl:pt-32 2xl:max-w-4xl">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-2 text-center sm:pt-6 md:px-10 md:pt-8 lg:max-w-[46rem] lg:pt-24 xl:pt-32 2xl:max-w-4xl">
         <p className="reveal">
           <span className="os-kicker">
             Built in Kolkata <span className="text-ink/25">·</span> Demo in 48 hours
@@ -212,34 +214,36 @@ function MenuBar() {
 const fl = (r: number, d: number, delay: number, pop: number) =>
   ({ "--r": `${r}deg`, "--d": `${d}s`, "--delay": `${delay}s`, "--pop": `${pop}s` }) as CSSProperties;
 
-/** The "desktop": little windows and stickers that float around the headline on big screens. */
+/** The "desktop": little windows and stickers around the headline. Visitors can drag them around. */
 function Desktop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 hidden select-none lg:block">
+    <div className="pointer-events-none absolute inset-0 z-20 hidden select-none lg:block" aria-hidden>
       {/* top left: Pixor */}
-      <div className="os-pop absolute left-[2%] top-[7%] w-32 xl:left-[5%] 2xl:w-40" style={fl(-4, 0, 0, 0.1)}>
+      <Draggable className="os-pop absolute left-[2%] top-[7%] w-32 xl:left-[5%] 2xl:w-40" style={fl(-4, 0, 0, 0.1)}>
         <div className="os-float" style={fl(-4, 7, 0, 0)}>
           <OSWindow title="pixor.png" caption="our mascot, pixor">
             <div className="grid h-24 place-items-center bg-pixel-yellow 2xl:h-32">
-              <img src="/mascot/pixor-wave-white.webp" alt="" className="h-20 object-contain 2xl:h-28" />
+              <img src="/mascot/pixor-wave-white.webp" alt="" draggable={false} className="os-wiggle h-20 object-contain 2xl:h-28" />
             </div>
           </OSWindow>
         </div>
-      </div>
+      </Draggable>
 
       {/* top right: name tag */}
-      <div className="os-pop absolute right-[2%] top-[7%] xl:right-[5%]" style={fl(6, 0, 0, 0.25)}>
-        <div className="os-float w-36 overflow-hidden 2xl:w-44 rounded-lg border-2 border-ink bg-white shadow-[4px_4px_0_0_#111]" style={fl(6, 8, 1, 0)}>
+      <Draggable className="os-pop absolute right-[2%] top-[7%] xl:right-[5%]" style={fl(6, 0, 0, 0.25)}>
+        <div className="os-float w-36 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-[4px_4px_0_0_#111] 2xl:w-44" style={fl(6, 8, 1, 0)}>
           <div className="bg-pixel-pink px-3 py-1.5 text-center text-white">
             <div className="text-lg font-black leading-none tracking-wide">HELLO</div>
             <div className="text-[10px] font-semibold">my name is</div>
           </div>
-          <div className="px-3 py-2.5 text-center font-hand text-2xl 2xl:text-3xl leading-none text-ink">your café</div>
+          <div className="px-3 py-2.5 text-center font-hand text-2xl leading-none text-ink 2xl:text-3xl">
+            your café<span className="os-caret" />
+          </div>
         </div>
-      </div>
+      </Draggable>
 
       {/* left middle: website window */}
-      <div className="os-pop absolute left-[1.5%] top-[50%] w-44 xl:left-[3%] xl:w-52 2xl:w-64" style={fl(2, 0, 0, 0.4)}>
+      <Draggable className="os-pop absolute left-[1.5%] top-[50%] w-44 xl:left-[3%] xl:w-52 2xl:w-64" style={fl(2, 0, 0, 0.4)}>
         <div className="os-float" style={fl(2, 9, 0.5, 0)}>
           <OSWindow title="kafeno-cafe.site" caption="a website that books tables">
             <div className="space-y-2 bg-[#fff7ec] p-3">
@@ -256,49 +260,97 @@ function Desktop() {
             </div>
           </OSWindow>
         </div>
-      </div>
+      </Draggable>
 
       {/* right middle: WhatsApp chat */}
-      <div className="os-pop absolute right-[1.5%] top-[46%] w-48 xl:right-[3%] xl:w-56 2xl:w-64" style={fl(-3, 0, 0, 0.55)}>
+      <Draggable className="os-pop absolute right-[1.5%] top-[46%] w-48 xl:right-[3%] xl:w-56 2xl:w-64" style={fl(-3, 0, 0, 0.55)}>
         <div className="os-float" style={fl(-3, 8, 1.5, 0)}>
           <OSWindow title="whatsapp-ai.chat" caption="replies at 2 am, so you don't have to" bar="bg-[#dcf8c6]">
-            <div className="space-y-2 bg-[#efeae2] p-3 text-[11px] leading-snug">
-              <div className="mr-8 rounded-lg rounded-tl-none border border-ink/10 bg-white px-2.5 py-1.5 text-ink">
-                Aaj raat 4 logon ka table milega?
-              </div>
-              <div className="ml-8 rounded-lg rounded-tr-none border border-ink/10 bg-[#d9fdd3] px-2.5 py-1.5 text-ink">
-                Haan ji! 8 baje confirmed ✅
-              </div>
-            </div>
+            <Chat />
           </OSWindow>
         </div>
-      </div>
+      </Draggable>
 
-      {/* bottom-ish: Google Maps card + folders + kaomoji */}
-      <div className="os-pop absolute left-[15%] top-[30%] hidden 2xl:block" style={fl(0, 0, 0, 0.7)}>
+      {/* folders, kaomoji and the Maps chip on wide screens */}
+      <Draggable className="os-pop absolute left-[15%] top-[30%] hidden 2xl:block" style={fl(0, 0, 0, 0.7)}>
         <Folder label="leads" />
-      </div>
-      <div className="os-pop absolute right-[17%] top-[30%] hidden 2xl:block" style={fl(0, 0, 0, 0.8)}>
+      </Draggable>
+      <Draggable className="os-pop absolute right-[17%] top-[30%] hidden 2xl:block" style={fl(0, 0, 0, 0.8)}>
         <Folder label="5-star reviews" />
-      </div>
+      </Draggable>
       <span className="os-pop absolute left-[22%] top-[14%] hidden font-mono text-lg text-ink/70 2xl:block" style={fl(-6, 0, 0, 0.9)}>
         ( ˘▽˘)っ
       </span>
       <span className="os-pop absolute right-[24%] top-[18%] hidden font-mono text-lg text-ink/70 2xl:block" style={fl(5, 0, 0, 1)}>
         ₹ ᕕ( ᐛ )ᕗ ₹
       </span>
-      <div className="os-pop absolute right-[7%] top-[72%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
-        <div className="os-float flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold shadow-[3px_3px_0_0_#111]" style={fl(4, 6, 0.3, 0)}>
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-[#ea4335] text-[10px] text-white">●</span>
-          #1 on Google Maps nearby
+      <Draggable className="os-pop absolute right-[7%] top-[74%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
+        <MapsChip />
+      </Draggable>
+      <span className="os-pop absolute left-[3%] top-[40%] hidden -rotate-6 font-hand text-xl text-ink/60 xl:block" style={fl(-6, 0, 0, 1.2)}>
+        psst… drag us around ↓
+      </span>
+    </div>
+  );
+}
+
+/** Phone version: a short strip of draggable desktop items above the headline. */
+function DesktopMobile() {
+  return (
+    <div className="relative z-20 mx-auto flex h-24 max-w-sm items-start justify-between px-4 pt-4 lg:hidden" aria-hidden>
+      <Draggable style={fl(-5, 0, 0, 0.1)} className="os-pop">
+        <div className="w-24">
+          <OSWindow title="pixor.png">
+            <div className="grid h-14 place-items-center bg-pixel-yellow">
+              <img src="/mascot/pixor-wave-white.webp" alt="" draggable={false} className="os-wiggle h-12 object-contain" />
+            </div>
+          </OSWindow>
         </div>
+      </Draggable>
+      <Draggable style={fl(3, 0, 0, 0.25)} className="os-pop mt-3">
+        <MapsChip small />
+      </Draggable>
+      <Draggable style={fl(7, 0, 0, 0.4)} className="os-pop">
+        <div className="w-24 overflow-hidden rounded-md border-2 border-ink bg-white shadow-[3px_3px_0_0_#111]">
+          <div className="bg-pixel-pink py-0.5 text-center text-white">
+            <div className="text-[11px] font-black leading-none">HELLO</div>
+            <div className="text-[7px] font-semibold">my name is</div>
+          </div>
+          <div className="py-1.5 text-center font-hand text-base leading-none text-ink">
+            your café<span className="os-caret" />
+          </div>
+        </div>
+      </Draggable>
+    </div>
+  );
+}
+
+function Chat() {
+  return (
+    <div className="space-y-2 bg-[#efeae2] p-3 text-[11px] leading-snug">
+      <div className="mr-8 rounded-lg rounded-tl-none border border-ink/10 bg-white px-2.5 py-1.5 text-ink">
+        Aaj raat 4 logon ka table milega?
       </div>
-      <img
-        src="/mascot/pixor-sitting-cream.webp"
-        alt=""
-        className="os-pop absolute left-[8%] top-[74%] hidden w-24 drop-shadow-[3px_3px_0_#111] xl:block"
-        style={fl(-8, 0, 0, 1.1)}
-      />
+      <div className="ml-8 rounded-lg rounded-tr-none border border-ink/10 bg-[#d9fdd3] px-2.5 py-1.5 text-ink">
+        Haan ji! 8 baje confirmed ✅
+      </div>
+      <div className="os-typing inline-flex gap-1 rounded-lg rounded-tl-none border border-ink/10 bg-white px-2.5 py-2">
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  );
+}
+
+function MapsChip({ small = false }: { small?: boolean }) {
+  return (
+    <div
+      className={`os-float flex items-center gap-2 rounded-full border-2 border-ink bg-white font-bold shadow-[3px_3px_0_0_#111] ${small ? "px-2 py-1 text-[10px]" : "px-3 py-1.5 text-xs"}`}
+      style={fl(4, 6, 0.3, 0)}
+    >
+      <span className="os-bounce grid h-5 w-5 place-items-center rounded-full bg-[#ea4335] text-[10px] text-white">●</span>
+      #1 on Maps nearby
     </div>
   );
 }
