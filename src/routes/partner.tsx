@@ -199,8 +199,15 @@ function Hero() {
           </ul>
         </div>
 
-        <div className="reveal relative mx-auto w-full max-w-sm">
-          <div className="relative rounded-[2rem] border-2 border-ink bg-cream p-6 shadow-pixel">
+        <div className="reveal relative mx-auto mt-16 w-full max-w-sm md:mt-0">
+          <img
+            src="/mascot/pixor-peace-grey-hoodie.webp"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            className="pointer-events-none absolute -top-[5.5rem] left-5 z-10 w-24 drop-shadow-[3px_3px_0_rgba(17,17,17,0.85)]"
+          />
+          <div className="relative rounded-[2rem] border-2 border-ink bg-cream p-6 pt-7 shadow-pixel">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
                 Partner wallet
@@ -226,13 +233,6 @@ function Hero() {
                 {inr(PARTNER_REWARDS.reduce((s, r) => s + r.reward, 0))}
               </span>
             </p>
-            <img
-              src="/mascot/pixor-peace-grey-hoodie.webp"
-              alt=""
-              aria-hidden
-              loading="lazy"
-              className="pointer-events-none absolute -bottom-10 -right-8 w-28 drop-shadow-[3px_3px_0_rgba(17,17,17,0.85)] sm:w-32"
-            />
           </div>
         </div>
       </div>
