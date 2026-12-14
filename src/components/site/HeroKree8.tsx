@@ -295,7 +295,7 @@ function Desktop() {
       {/* real retro desk objects: each one works */}
       <RealComputer className="os-pop absolute left-[1.5%] top-[24%] hidden xl:block" style={fl(-3, 0, 0, 0.6)} size="w-28 2xl:w-32" />
       <RealPhone className="os-pop absolute left-[14%] top-[19%]" style={fl(-8, 0, 0, 0.5)} size="w-9 xl:w-11" />
-      <RealCassette className="os-pop absolute left-[12.5%] top-[38%] hidden xl:block" style={fl(8, 0, 0, 0.7)} size="w-20" />
+      <RealCassette className="os-pop absolute left-[13.5%] top-[33%] hidden xl:block" style={fl(8, 0, 0, 0.7)} size="w-20" />
       <RealTv className="os-pop absolute right-[13%] top-[18%]" style={fl(5, 0, 0, 0.55)} size="w-24 xl:w-28" />
       <RealRadio className="os-pop absolute right-[2%] top-[30%]" style={fl(-4, 0, 0, 0.75)} size="w-24 xl:w-28" />
     </div>

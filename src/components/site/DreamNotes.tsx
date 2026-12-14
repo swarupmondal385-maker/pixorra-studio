@@ -49,7 +49,7 @@ function FolderIcon({ hue }: { hue: number }) {
 function Folders({ ctrl, count, size, on, className = "" }: { ctrl: [number, number][]; count: number; size: string; on: boolean; className?: string }) {
   const pts = useMemo(() => trail(ctrl, count), [ctrl, count]);
   return (
-    <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>
+    <div className={`pointer-events-none absolute inset-0 isolate z-0 ${className}`} aria-hidden>
       {pts.map(([x, y], i) => {
         const edge = Math.min(i, count - 1 - i);
         const fade = edge < 8 ? 0.25 + (edge / 8) * 0.75 : 1;
