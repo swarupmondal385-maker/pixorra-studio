@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUp, Gauge, Mail, MessageCircle, ExternalLink } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { KolkataGlobe } from "./KolkataGlobe";
+import { PartnerBlock } from "./PartnerBlock";
 
 const WA = "https://wa.me/918927840261?text=Hi%20Pixorra!%20I%20want%20to%20grow%20my%20business.";
 
@@ -93,7 +94,7 @@ function Wordmark() {
   );
 }
 
-export function FooterKree8() {
+export function FooterKree8({ showPartner = true }: { showPartner?: boolean } = {}) {
   const k = useKolkataTime();
   const year = new Date().getFullYear();
 
@@ -230,6 +231,9 @@ export function FooterKree8() {
             </div>
           </div>
 
+          {/* Partner program */}
+          {showPartner && <PartnerBlock />}
+
           {/* Links */}
           <div className="mt-10 grid grid-cols-2 gap-8 rounded-[1.75rem] border border-white/70 bg-white/45 backdrop-blur-xl shadow-[0_10px_40px_-15px_rgba(17,17,17,0.35)] p-6 text-sm md:grid-cols-4">
             {[
@@ -254,6 +258,7 @@ export function FooterKree8() {
               {
                 h: "Company",
                 l: [
+                  ["Become a partner", "/partner"],
                   ["Pixorra Cares", "/donate"],
                   ["How it works", "/#process"],
                 ],

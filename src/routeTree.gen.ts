@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as PartnerRouteImport } from './routes/partner'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as ScorecardRouteImport } from './routes/scorecard'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const DonateRoute = DonateRouteImport.update({
   id: '/donate',
   path: '/donate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerRoute = PartnerRouteImport.update({
+  id: '/partner',
+  path: '/partner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlaygroundRoute = PlaygroundRouteImport.update({
@@ -38,12 +44,14 @@ const ScorecardRoute = ScorecardRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/partner': typeof PartnerRoute
   '/playground': typeof PlaygroundRoute
   '/scorecard': typeof ScorecardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/partner': typeof PartnerRoute
   '/playground': typeof PlaygroundRoute
   '/scorecard': typeof ScorecardRoute
 }
@@ -51,20 +59,22 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/donate': typeof DonateRoute
+  '/partner': typeof PartnerRoute
   '/playground': typeof PlaygroundRoute
   '/scorecard': typeof ScorecardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/donate' | '/playground' | '/scorecard'
+  fullPaths: '/' | '/donate' | '/partner' | '/playground' | '/scorecard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/donate' | '/playground' | '/scorecard'
-  id: '__root__' | '/' | '/donate' | '/playground' | '/scorecard'
+  to: '/' | '/donate' | '/partner' | '/playground' | '/scorecard'
+  id: '__root__' | '/' | '/donate' | '/partner' | '/playground' | '/scorecard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DonateRoute: typeof DonateRoute
+  PartnerRoute: typeof PartnerRoute
   PlaygroundRoute: typeof PlaygroundRoute
   ScorecardRoute: typeof ScorecardRoute
 }
@@ -83,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/donate'
       fullPath: '/donate'
       preLoaderRoute: typeof DonateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner': {
+      id: '/partner'
+      path: '/partner'
+      fullPath: '/partner'
+      preLoaderRoute: typeof PartnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playground': {
@@ -105,6 +122,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DonateRoute: DonateRoute,
+  PartnerRoute: PartnerRoute,
   PlaygroundRoute: PlaygroundRoute,
   ScorecardRoute: ScorecardRoute,
 }

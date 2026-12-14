@@ -9,12 +9,14 @@ import {
   Gamepad2,
   Heart,
   Rocket,
+  HandCoins,
   MessageCircle,
   Menu,
   X,
 } from "lucide-react";
 import logoMark from "@/assets/pixorra-mark.png";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
+import { captureRefFromUrl, tagWhatsAppLinksWithRef } from "@/lib/partner";
 
 const NAV = [
   { id: "top", label: "Home", icon: Home, tile: "bg-[#ff4fa3]" },
@@ -26,6 +28,7 @@ const NAV = [
 ];
 const PAGES = [
   { href: "/playground", label: "Playground", icon: Gamepad2, badge: "Play", tile: "bg-[#ff2d55]" },
+  { href: "/partner", label: "Partner & earn", icon: HandCoins, badge: "Earn", tile: "bg-[#34c759]" },
   { href: "/donate", label: "Pixorra Cares", icon: Heart, tile: "bg-[#30b0c7]" },
 ];
 const WA = "https://wa.me/918927840261?text=Hi%20Pixorra!%20I%20want%20to%20grow%20my%20business.";
@@ -38,6 +41,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [active, setActive] = useState("top");
   const [path, setPath] = useState("/");
   useEffect(() => setPath(window.location.pathname), []);
+  // Partner referral links (?ref=PX-XXXX): remember the code and tag WhatsApp taps with it.
+  useEffect(() => {
+    captureRefFromUrl();
+    return tagWhatsAppLinksWithRef();
+  }, []);
   const [open, setOpen] = useState(false);
   const [lenis, setLenis] = useState<LenisLike | null>(null);
 
