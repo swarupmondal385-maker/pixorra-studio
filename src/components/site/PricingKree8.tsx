@@ -214,7 +214,7 @@ export function PricingKree8() {
         </p>
       </div>
 
-      <div className="sky-panel relative mx-2 mt-14 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-12 pt-10 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-16 md:pt-14">
+      <div className="sky-panel relative mx-2 mt-14 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-24 pt-10 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-32 md:pt-14">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[url('/footer/hill.webp')] bg-[length:auto_100%] bg-bottom bg-repeat-x opacity-90" />
       <div className="reveal relative mx-auto max-w-4xl px-5 text-center md:px-8">
         <span className="os-kicker">Pricing</span>
