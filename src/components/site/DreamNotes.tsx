@@ -146,7 +146,7 @@ export function DreamNotes() {
                     const rest = s.t.slice(shown);
                     return (
                       <span key={si}>
-                        <span className={s.hl ? "rounded bg-[#fff3a8] text-ink box-decoration-clone px-0.5" : ""}>{vis}</span>
+                        {vis && <span className={s.hl ? "rounded bg-[#fff3a8] text-ink box-decoration-clone px-0.5" : ""}>{vis}</span>}
                         {shown < s.t.length && shown > 0 && <span className="dream-caret" />}
                         <span className="invisible">{rest}</span>
                       </span>

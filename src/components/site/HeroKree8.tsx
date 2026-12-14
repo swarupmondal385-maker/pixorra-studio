@@ -296,15 +296,12 @@ function Desktop() {
       <RetroPhone className="os-pop absolute left-[13%] top-[22%]" style={fl(-8, 0, 0, 0.5)} size="w-12 xl:w-14" />
       <RetroThing src="/retro/cat-anim.webp" className="os-pop absolute left-[2.5%] top-[27%]" style={fl(0, 0, 0, 0.6)} size="w-16 xl:w-20" float={false} />
       <RetroThing src="/retro/floppy-disk.webp" className="os-pop absolute left-[14%] top-[36%] hidden xl:block" style={fl(10, 0, 0, 0.7)} size="w-11" />
-      <RetroThing src="/retro/joystick.webp" className="os-pop absolute left-[16%] top-[70%]" style={fl(-6, 0, 0, 0.8)} size="w-14" />
-      <RetroThing src="/retro/wastebasket.webp" className="os-pop absolute left-[4%] top-[80%]" style={fl(0, 0, 0, 0.9)} size="w-12" />
-      <RetroThing src="/retro/videocassette.webp" className="os-pop absolute left-[12%] top-[88%] hidden xl:block" style={fl(-12, 0, 0, 1)} size="w-14" />
 
+      <RetroThing src="/retro/desktop-computer.webp" className="os-pop absolute left-[25%] top-[4.5%] hidden xl:block" style={fl(-4, 0, 0, 0.85)} size="w-14" />
+      <RetroThing src="/retro/rocket-anim.webp" className="os-pop absolute right-[25%] top-[4%] hidden xl:block" style={fl(0, 0, 0, 0.95)} size="w-14" float={false} />
       <RetroTv className="os-pop absolute right-[14%] top-[21%]" style={fl(6, 0, 0, 0.55)} size="w-14 xl:w-16" />
       <RetroThing src="/retro/alien-monster-anim.webp" className="os-pop absolute right-[3%] top-[27%]" style={fl(0, 0, 0, 0.65)} size="w-14 xl:w-16" float={false} />
       <RetroRadio className="os-pop absolute right-[13%] top-[35%]" style={fl(-5, 0, 0, 0.75)} size="w-14 xl:w-16" />
-      <RetroThing src="/retro/desktop-computer.webp" className="os-pop absolute right-[13%] top-[64%]" style={fl(4, 0, 0, 0.85)} size="w-16" />
-      <RetroThing src="/retro/rocket-anim.webp" className="os-pop absolute right-[4%] top-[86%]" style={fl(0, 0, 0, 0.95)} size="w-14" float={false} />
     </div>
   );
 }
