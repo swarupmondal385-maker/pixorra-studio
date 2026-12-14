@@ -72,7 +72,7 @@ export function ProcessFlow() {
     <section id="process" ref={root} className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         <div className="flex items-center gap-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+          <span className="os-kicker">
             How it works
           </span>
           <span className="h-px flex-1 bg-ink/10" />

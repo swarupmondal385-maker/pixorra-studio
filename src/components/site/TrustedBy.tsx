@@ -5,7 +5,7 @@ export function TrustedBy() {
   return (
     <section className="relative bg-background py-20 md:py-28">
       <div className="reveal mx-auto flex max-w-4xl items-center gap-3 px-5 md:px-8">
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+        <span className="os-kicker">
           Trusted by
         </span>
         <span className="h-px flex-1 bg-ink/10" />

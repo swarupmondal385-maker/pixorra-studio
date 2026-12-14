@@ -92,7 +92,7 @@ export function WorkShowcase() {
   const host = demo.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
   return (
-    <section id="work" className="bg-cream py-24 md:py-32">
+    <section id="work" className="bg-dotgrid py-24 md:py-32">
       <div className="reveal mx-auto max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">
         <p>
           Every business is different. A café doesn’t sell like a clinic, a coaching centre doesn’t
@@ -109,9 +109,9 @@ export function WorkShowcase() {
           {/* Browser frame */}
           <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-white">
             <div className="flex items-center gap-1.5 border-b-2 border-ink bg-[#f7f2e8] px-3 py-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-pixel-pink" />
-              <span className="h-2.5 w-2.5 rounded-full bg-pixel-yellow" />
-              <span className="h-2.5 w-2.5 rounded-full bg-pixel-green" />
+              <span className="os-dot bg-pixel-pink" />
+              <span className="os-dot bg-pixel-yellow" />
+              <span className="os-dot bg-pixel-green" />
               <span className="ml-2 truncate rounded-md bg-white px-2.5 py-0.5 text-[11px] text-ink/50">
                 {host}
               </span>
@@ -201,7 +201,7 @@ export function WorkShowcase() {
         </div>
 
         {/* Category tabs (kree8 icon row) */}
-        <div role="tablist" className="mt-8 flex flex-wrap justify-center gap-3 md:gap-5">
+        <div role="tablist" className="mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-[1.6rem] border-2 border-ink bg-white/75 px-3 pb-2 pt-3 shadow-[4px_4px_0_0_#111] backdrop-blur md:gap-3 md:px-5">
           {CATS.map(({ id, label, icon: Icon, tint }) => {
             const on = id === cat;
             return (

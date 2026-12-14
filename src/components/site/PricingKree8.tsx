@@ -214,15 +214,20 @@ export function PricingKree8() {
         </p>
       </div>
 
-      <div className="reveal mx-auto mt-14 flex max-w-4xl items-center gap-3 px-5 md:mt-20 md:px-8">
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
-          Pricing
-        </span>
-        <span className="h-px flex-1 bg-ink/10" />
+      <div className="sky-panel relative mx-2 mt-14 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-12 pt-10 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-16 md:pt-14">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[url('/footer/hill.webp')] bg-[length:auto_100%] bg-bottom bg-repeat-x opacity-90" />
+      <div className="reveal relative mx-auto max-w-4xl px-5 text-center md:px-8">
+        <span className="os-kicker">Pricing</span>
+        <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_0_rgba(17,17,17,0.35)] md:text-5xl">
+          Pixorra, your way.
+        </h2>
+        <p className="mt-2 text-base font-semibold text-white/90 md:text-lg">
+          Pay once for the website. Add content when you’re ready.
+        </p>
       </div>
 
       {/* Launch offer strip */}
-      <div className="reveal mx-auto mt-6 max-w-4xl px-3 md:px-8">
+      <div className="reveal relative mx-auto mt-8 max-w-4xl px-3 md:px-8">
         <div className="flex flex-col items-center gap-2.5 rounded-[1.4rem] border-2 border-ink bg-[linear-gradient(120deg,#fff1f7,#fffbea_55%,#ecfeff)] px-4 py-3.5 shadow-[5px_5px_0_0_#111] sm:flex-row sm:justify-between">
           <div className="text-center sm:text-left">
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-pixel-pink">
@@ -237,11 +242,18 @@ export function PricingKree8() {
         </div>
       </div>
 
-      <div className="mx-auto mt-8 max-w-4xl space-y-10 px-3 md:space-y-14 md:px-8">
+      <div className="relative mx-auto mt-8 max-w-4xl space-y-10 px-3 md:space-y-14 md:px-8">
         {/* Development package */}
         <div className="reveal relative">
           <Glow tone="pink" />
-          <div className="relative rounded-[1.6rem] border-2 border-ink bg-white p-4 shadow-[6px_6px_0_0_#111] md:p-7">
+          <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[6px_6px_0_0_#111]">
+            <div className="flex h-8 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
+              <span className="os-dot bg-pixel-pink" />
+              <span className="os-dot bg-pixel-yellow" />
+              <span className="os-dot bg-pixel-green" />
+              <span className="mx-auto pr-12 font-mono text-[11px] font-semibold text-ink/55">website-package.pkg</span>
+            </div>
+            <div className="p-4 md:p-7">
             <div className="flex items-center justify-between gap-3">
               <span className="shrink-0 font-pixel text-[8px] tracking-[0.2em] text-pixel-pink md:text-[9px]">
                 01<span className="hidden sm:inline"> · DEVELOPMENT</span>
@@ -372,13 +384,21 @@ export function PricingKree8() {
                 </div>
               </div>
             )}
+            </div>
           </div>
         </div>
 
         {/* Social media content */}
         <div className="reveal relative">
           <Glow tone="lime" />
-          <div className="relative rounded-[1.6rem] border-2 border-ink bg-white p-4 shadow-[6px_6px_0_0_#111] md:p-7">
+          <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[6px_6px_0_0_#111]">
+            <div className="flex h-8 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
+              <span className="os-dot bg-pixel-pink" />
+              <span className="os-dot bg-pixel-yellow" />
+              <span className="os-dot bg-pixel-green" />
+              <span className="mx-auto pr-12 font-mono text-[11px] font-semibold text-ink/55">content-plan.pkg</span>
+            </div>
+            <div className="p-4 md:p-7">
             <span className="font-pixel text-[8px] tracking-[0.2em] text-[#4d7c0f] md:text-[9px]">
               02 · SOCIAL MEDIA CONTENT
             </span>
@@ -451,8 +471,11 @@ export function PricingKree8() {
                 />
               </div>
             </div>
+            </div>
           </div>
         </div>
+      </div>
+
       </div>
 
       <div className="reveal mx-auto mt-14 max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">

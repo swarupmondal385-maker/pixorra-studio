@@ -3,7 +3,7 @@ import { StoryCollage } from "./StoryCollage";
 
 const Label = ({ children }: { children: string }) => (
   <div className="reveal mx-auto mt-20 flex max-w-4xl items-center gap-3 px-5 md:mt-28 md:px-8">
-    <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+    <span className="os-kicker">
       {children}
     </span>
     <span className="h-px flex-1 bg-ink/10" />

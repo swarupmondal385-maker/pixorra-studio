@@ -154,8 +154,8 @@ function PartnerPage() {
 }
 
 const Kicker = ({ children }: { children: ReactNode }) => (
-  <p className="reveal font-pixel text-[9px] leading-relaxed tracking-wider text-ink/50 sm:text-[10px]">
-    {children}
+  <p className="reveal">
+    <span className="os-kicker">{children}</span>
   </p>
 );
 
@@ -167,7 +167,7 @@ const H2 = ({ children }: { children: ReactNode }) => (
 
 function Hero() {
   return (
-    <section className="bg-background">
+    <section className="bg-dotgrid">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 sm:pt-14 md:grid-cols-[1.3fr_1fr] md:items-center md:px-10 md:pb-24 md:pt-20">
         <div>
           <Kicker>PIXORRA PARTNERS</Kicker>
@@ -186,7 +186,7 @@ function Hero() {
           <div className="reveal mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#apply"
-              className="btn-lift inline-flex h-13 min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-7 text-base font-bold text-ink shadow-pixel"
+              className="btn-aqua btn-lift inline-flex h-13 min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-bold text-ink"
             >
               Join as a partner <ArrowRight className="h-4 w-4" />
             </a>
@@ -508,7 +508,7 @@ const friendly: Record<string, string> = {
 function Forms() {
   const [tab, setTab] = useState<"apply" | "refer">("apply");
   return (
-    <section id="apply" className="scroll-mt-20 bg-cream py-20 md:py-28">
+    <section id="apply" className="bg-dotgrid scroll-mt-20 py-20 md:py-28">
       <span id="refer" className="block scroll-mt-20" />
       <div className="mx-auto max-w-3xl px-5 md:px-10">
         <Kicker>JOIN THE PROGRAM</Kicker>
@@ -681,7 +681,7 @@ function SubmitButton({
       <button
         type="submit"
         disabled={status === "sending"}
-        className="btn-lift inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-6 font-bold text-ink shadow-pixel disabled:opacity-60 sm:w-auto"
+        className="btn-aqua btn-lift inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-6 font-bold text-ink disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         {status === "sending" ? busy : children}

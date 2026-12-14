@@ -25,20 +25,27 @@ const TEAM = [
 /** kree8-style final note, signed by the founder and the CTO. */
 export function FinalNote() {
   return (
-    <section className="relative overflow-hidden bg-cream pb-24 pt-20 md:pb-32 md:pt-28">
+    <section className="bg-dotgrid relative overflow-hidden pb-24 pt-20 md:pb-32 md:pt-28">
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 left-1/3 h-72 w-72 rounded-full bg-pixel-pink/15 blur-3xl"
       />
       <div className="reveal mx-auto flex max-w-4xl items-center gap-3 px-5 md:px-8">
-        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+        <span className="os-kicker">
           Final note
         </span>
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
       <div className="relative mx-auto mt-10 max-w-4xl px-5 md:px-8">
-        <div className="reveal relative max-w-2xl text-xl leading-relaxed text-ink/80 md:text-2xl md:leading-relaxed">
+        <div className="reveal relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-[#fffdf7] shadow-[7px_7px_0_0_#111]">
+        <div className="flex h-9 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
+          <span className="os-dot bg-pixel-pink" />
+          <span className="os-dot bg-pixel-yellow" />
+          <span className="os-dot bg-pixel-green" />
+          <span className="mx-auto pr-12 font-mono text-xs font-semibold text-ink/55">a-note-from-us.txt</span>
+        </div>
+        <div className="relative max-w-2xl px-5 py-8 text-xl leading-relaxed text-ink/80 sm:px-8 md:px-12 md:py-12 md:text-2xl md:leading-relaxed">
           <p>Thanks for reading this far. One last thing...</p>
           <p className="mt-6">
             Pixorra is for owners who care about how people see their business, and who know that
@@ -105,18 +112,19 @@ export function FinalNote() {
             <a
               href={calBookingUrl}
               {...calDataAttributes}
-              className="btn-lift group inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-7 text-base font-bold text-ink shadow-pixel"
+              className="btn-aqua btn-lift group inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-bold text-ink"
             >
               Book free demo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="#work"
-              className="btn-lift inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-7 text-base font-bold text-ink shadow-pixel"
+              className="btn-aqua-white btn-lift inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink px-7 text-base font-bold text-ink"
             >
               <Play className="h-4 w-4 text-pixel-pink" fill="currentColor" /> See our work
             </a>
           </div>
+        </div>
         </div>
       </div>
     </section>

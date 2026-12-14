@@ -30,7 +30,7 @@ export function FAQCompact() {
       <div className="mx-auto grid max-w-5xl gap-6 px-5 md:gap-10 md:grid-cols-[0.9fr_1.1fr] md:px-10">
         <div className="md:sticky md:top-10 md:self-start">
           <div className="flex items-center gap-3">
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+            <span className="os-kicker">
               FAQ
             </span>
             <span className="h-px flex-1 bg-ink/10" />

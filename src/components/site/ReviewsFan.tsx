@@ -84,10 +84,10 @@ function ReviewCard({ r }: { r: (typeof REVIEWS)[number] }) {
 export function ReviewsFan() {
   const cards: CardItem[] = REVIEWS.map((r) => ({ content: <ReviewCard r={r} /> }));
   return (
-    <section id="reviews" className="relative overflow-hidden bg-cream py-24 md:py-32">
+    <section id="reviews" className="bg-dotgrid relative overflow-hidden py-24 md:py-32">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         <div className="flex items-center gap-3">
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/40">
+          <span className="os-kicker">
             Reviews
           </span>
           <span className="h-px flex-1 bg-ink/10" />

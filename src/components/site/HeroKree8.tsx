@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
+import { OSWindow } from "@/components/site/OSWindow";
 
 /** kree8-style hero: one confident hook, two CTAs, a big video right under it. */
 export function HeroKree8() {
@@ -46,13 +47,18 @@ export function HeroKree8() {
   };
 
   return (
-    <section id="top" className="relative overflow-hidden bg-background">
-      <div className="mx-auto max-w-5xl px-5 pt-10 sm:pt-14 md:px-10 md:pt-20">
-        <p className="reveal text-[11px] font-bold uppercase tracking-[0.2em] text-ink/45">
-          Built in Kolkata <span className="mx-1.5 text-ink/25">·</span> Demo in 48 hours
+    <section id="top" className="bg-dotgrid relative overflow-hidden">
+      <MenuBar />
+      <Desktop />
+
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-10 text-center sm:pt-14 md:px-10 md:pt-24 xl:pt-32">
+        <p className="reveal">
+          <span className="os-kicker">
+            Built in Kolkata <span className="text-ink/25">·</span> Demo in 48 hours
+          </span>
         </p>
 
-        <h1 className="reveal mt-5 font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl md:text-[4.4rem]">
+        <h1 className="reveal mt-6 font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl md:text-[4.4rem]">
           The{" "}
           <span className="relative mx-[0.06em] inline-block h-[0.92em] w-[0.92em] overflow-hidden rounded-[0.24em] border-2 border-ink bg-pixel-yellow align-[-0.1em] shadow-[3px_3px_0_0_#111]">
             <img
@@ -65,39 +71,53 @@ export function HeroKree8() {
           to be ignored.
         </h1>
 
-        <p className="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl">
+        <p className="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl">
           Websites, WhatsApp AI and Google visibility that turn local searches into paying
           customers. Live in 7–10 days.
         </p>
 
-        <div className="reveal mt-8 flex flex-col gap-3 sm:flex-row">
-          <a
-            href={calBookingUrl}
-            {...calDataAttributes}
-            className="btn-lift group inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-7 text-base font-bold text-ink shadow-pixel"
-          >
-            Book free demo
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href="#work"
-            className="btn-lift inline-flex h-14 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-7 text-base font-bold text-ink shadow-pixel"
-          >
-            See our work
-          </a>
+        <div className="reveal mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-5">
+          <div>
+            <a
+              href={calBookingUrl}
+              {...calDataAttributes}
+              className="btn-aqua btn-lift group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-8 text-base font-bold text-ink sm:w-auto"
+            >
+              Book free demo
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <p className="mt-2 text-xs text-ink/45">Free. A real demo site in 48 hours.</p>
+          </div>
+          <div>
+            <a
+              href="#work"
+              className="btn-aqua-white btn-lift inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink px-8 text-base font-bold text-ink sm:w-auto"
+            >
+              See our work
+            </a>
+            <p className="mt-2 text-xs text-ink/45">Live sites for cafés, clinics, gyms.</p>
+          </div>
         </div>
       </div>
 
       {/* Big video with a soft glow behind it */}
-      <div className="reveal relative mx-auto mt-12 max-w-6xl px-3 pb-20 sm:px-5 md:mt-16 md:px-10 md:pb-28">
+      <div className="reveal relative z-10 mx-auto mt-14 max-w-6xl px-3 pb-20 sm:px-5 md:mt-16 md:px-10 md:pb-28">
         <div
           aria-hidden
           className="glow-breathe pointer-events-none absolute inset-x-[8%] top-[10%] bottom-[18%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(255,79,163,0.35),transparent),radial-gradient(closest-side,rgba(34,211,238,0.35),transparent)] bg-[length:60%_100%,60%_100%] bg-[position:0%_50%,100%_50%] bg-no-repeat blur-3xl"
         />
         <div
           ref={wrap}
-          className="relative overflow-hidden rounded-[1.5rem] border-2 border-ink bg-ink shadow-[8px_8px_0_0_#111] md:rounded-[2rem]"
+          className="relative overflow-hidden rounded-[1.25rem] border-2 border-ink bg-ink shadow-[8px_8px_0_0_#111] md:rounded-[1.5rem]"
         >
+          <div className="flex h-9 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
+            <span className="os-dot bg-pixel-pink" />
+            <span className="os-dot bg-pixel-yellow" />
+            <span className="os-dot bg-pixel-green" />
+            <span className="mx-auto pr-12 font-mono text-xs font-semibold text-ink/55">
+              the-pixorra-story.mp4
+            </span>
+          </div>
           <button
             type="button"
             onClick={toggle}
@@ -156,5 +176,141 @@ export function HeroKree8() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** A slim, desktop-style menu bar with a live Kolkata clock. */
+function MenuBar() {
+  const [now, setNow] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = () =>
+      new Date().toLocaleTimeString("en-IN", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      });
+    setNow(fmt());
+    const t = window.setInterval(() => setNow(fmt()), 20_000);
+    return () => window.clearInterval(t);
+  }, []);
+  return (
+    <div className="relative z-20 hidden h-10 items-center gap-5 border-b border-ink/10 bg-white/70 px-6 text-[13px] text-ink/60 backdrop-blur md:flex">
+      <span className="font-bold text-ink">pixorra</span>
+      <span>websites</span>
+      <span>whatsapp ai</span>
+      <span>google maps</span>
+      <span className="ml-auto inline-flex items-center gap-1.5">
+        <span className="h-2 w-2 rounded-full bg-pixel-green shadow-[0_0_0_3px_rgba(52,199,89,0.2)]" />
+        taking new clients
+      </span>
+      <span className="tabular-nums">Kolkata {now ?? ""}</span>
+    </div>
+  );
+}
+
+const fl = (r: number, d: number, delay: number, pop: number) =>
+  ({ "--r": `${r}deg`, "--d": `${d}s`, "--delay": `${delay}s`, "--pop": `${pop}s` }) as CSSProperties;
+
+/** The "desktop": little windows and stickers that float around the headline on big screens. */
+function Desktop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 hidden select-none lg:block">
+      {/* top left: Pixor */}
+      <div className="os-pop absolute left-[3%] top-[9%] w-40 xl:left-[6%]" style={fl(-4, 0, 0, 0.1)}>
+        <div className="os-float" style={fl(-4, 7, 0, 0)}>
+          <OSWindow title="pixor.png" caption="our mascot, pixor">
+            <div className="grid h-32 place-items-center bg-pixel-yellow">
+              <img src="/mascot/pixor-wave-white.webp" alt="" className="h-28 object-contain" />
+            </div>
+          </OSWindow>
+        </div>
+      </div>
+
+      {/* top right: name tag */}
+      <div className="os-pop absolute right-[4%] top-[8%] xl:right-[9%]" style={fl(6, 0, 0, 0.25)}>
+        <div className="os-float w-44 overflow-hidden rounded-lg border-2 border-ink bg-white shadow-[4px_4px_0_0_#111]" style={fl(6, 8, 1, 0)}>
+          <div className="bg-pixel-pink px-3 py-1.5 text-center text-white">
+            <div className="text-lg font-black leading-none tracking-wide">HELLO</div>
+            <div className="text-[10px] font-semibold">my name is</div>
+          </div>
+          <div className="px-3 py-3 text-center font-hand text-3xl leading-none text-ink">your café</div>
+        </div>
+      </div>
+
+      {/* left middle: website window */}
+      <div className="os-pop absolute left-[1.5%] top-[46%] w-56 xl:left-[4%] xl:w-64" style={fl(2, 0, 0, 0.4)}>
+        <div className="os-float" style={fl(2, 9, 0.5, 0)}>
+          <OSWindow title="kafeno-cafe.site" caption="a website that books tables">
+            <div className="space-y-2 bg-[#fff7ec] p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black text-ink">Kafeno Café</span>
+                <span className="text-[10px] font-bold text-ink/50">★ 4.9</span>
+              </div>
+              <div className="h-14 rounded-md border border-ink/15 bg-[linear-gradient(135deg,#ffb36b,#ff4fa3)]" />
+              <div className="h-1.5 w-4/5 rounded bg-ink/15" />
+              <div className="h-1.5 w-3/5 rounded bg-ink/10" />
+              <div className="inline-flex h-6 items-center rounded-full border-2 border-ink bg-pixel-yellow px-2.5 text-[10px] font-bold">
+                Book a table
+              </div>
+            </div>
+          </OSWindow>
+        </div>
+      </div>
+
+      {/* right middle: WhatsApp chat */}
+      <div className="os-pop absolute right-[1.5%] top-[42%] w-60 xl:right-[4%] xl:w-64" style={fl(-3, 0, 0, 0.55)}>
+        <div className="os-float" style={fl(-3, 8, 1.5, 0)}>
+          <OSWindow title="whatsapp-ai.chat" caption="replies at 2 am, so you don't have to" bar="bg-[#dcf8c6]">
+            <div className="space-y-2 bg-[#efeae2] p-3 text-[11px] leading-snug">
+              <div className="mr-8 rounded-lg rounded-tl-none border border-ink/10 bg-white px-2.5 py-1.5 text-ink">
+                Aaj raat 4 logon ka table milega?
+              </div>
+              <div className="ml-8 rounded-lg rounded-tr-none border border-ink/10 bg-[#d9fdd3] px-2.5 py-1.5 text-ink">
+                Haan ji! 8 baje confirmed ✅
+              </div>
+            </div>
+          </OSWindow>
+        </div>
+      </div>
+
+      {/* bottom-ish: Google Maps card + folders + kaomoji */}
+      <div className="os-pop absolute left-[15%] top-[30%] hidden xl:block" style={fl(0, 0, 0, 0.7)}>
+        <Folder label="leads" />
+      </div>
+      <div className="os-pop absolute right-[17%] top-[30%] hidden xl:block" style={fl(0, 0, 0, 0.8)}>
+        <Folder label="5-star reviews" />
+      </div>
+      <span className="os-pop absolute left-[22%] top-[14%] hidden font-mono text-lg text-ink/70 xl:block" style={fl(-6, 0, 0, 0.9)}>
+        ( ˘▽˘)っ
+      </span>
+      <span className="os-pop absolute right-[24%] top-[18%] hidden font-mono text-lg text-ink/70 xl:block" style={fl(5, 0, 0, 1)}>
+        ₹ ᕕ( ᐛ )ᕗ ₹
+      </span>
+      <div className="os-pop absolute right-[7%] top-[72%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
+        <div className="os-float flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold shadow-[3px_3px_0_0_#111]" style={fl(4, 6, 0.3, 0)}>
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-[#ea4335] text-[10px] text-white">●</span>
+          #1 on Google Maps nearby
+        </div>
+      </div>
+      <img
+        src="/mascot/pixor-sitting-cream.webp"
+        alt=""
+        className="os-pop absolute left-[8%] top-[74%] hidden w-24 drop-shadow-[3px_3px_0_#111] xl:block"
+        style={fl(-8, 0, 0, 1.1)}
+      />
+    </div>
+  );
+}
+
+function Folder({ label }: { label: string }) {
+  return (
+    <div className="flex w-20 flex-col items-center gap-1">
+      <div className="relative h-12 w-16">
+        <div className="absolute left-0 top-0 h-3 w-7 rounded-t-[4px] border-2 border-b-0 border-ink bg-[#7cc7f5]" />
+        <div className="absolute inset-x-0 bottom-0 top-2 rounded-[4px] border-2 border-ink bg-[linear-gradient(180deg,#a9dcfb,#5bb6ee)] shadow-[3px_3px_0_0_#111]" />
+      </div>
+      <span className="rounded bg-white/80 px-1 text-[11px] font-semibold text-ink/70">{label}</span>
+    </div>
   );
 }
