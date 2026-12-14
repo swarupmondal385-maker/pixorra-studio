@@ -3,6 +3,7 @@ import { ArrowRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-rea
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { OSWindow } from "@/components/site/OSWindow";
 import { Draggable } from "@/components/site/Draggable";
+import { RetroPhone, RetroRadio, RetroThing, RetroTv } from "@/components/site/RetroItems";
 
 /** kree8-style hero: one confident hook, two CTAs, a big video right under it. */
 export function HeroKree8() {
@@ -287,9 +288,23 @@ function Desktop() {
       <Draggable className="os-pop absolute right-[7%] top-[74%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
         <MapsChip />
       </Draggable>
-      <span className="os-pop absolute left-[3%] top-[40%] hidden -rotate-6 font-hand text-xl text-ink/60 xl:block" style={fl(-6, 0, 0, 1.2)}>
+      <span className="os-pop absolute left-[3%] top-[41%] hidden -rotate-6 font-hand text-xl text-ink/60 xl:block" style={fl(-6, 0, 0, 1.2)}>
         psst… drag us around ↓
       </span>
+
+      {/* retro desk objects */}
+      <RetroPhone className="os-pop absolute left-[13%] top-[22%]" style={fl(-8, 0, 0, 0.5)} size="w-12 xl:w-14" />
+      <RetroThing src="/retro/cat-anim.webp" className="os-pop absolute left-[2.5%] top-[27%]" style={fl(0, 0, 0, 0.6)} size="w-16 xl:w-20" float={false} />
+      <RetroThing src="/retro/floppy-disk.webp" className="os-pop absolute left-[14%] top-[36%] hidden xl:block" style={fl(10, 0, 0, 0.7)} size="w-11" />
+      <RetroThing src="/retro/joystick.webp" className="os-pop absolute left-[16%] top-[70%]" style={fl(-6, 0, 0, 0.8)} size="w-14" />
+      <RetroThing src="/retro/wastebasket.webp" className="os-pop absolute left-[4%] top-[80%]" style={fl(0, 0, 0, 0.9)} size="w-12" />
+      <RetroThing src="/retro/videocassette.webp" className="os-pop absolute left-[12%] top-[88%] hidden xl:block" style={fl(-12, 0, 0, 1)} size="w-14" />
+
+      <RetroTv className="os-pop absolute right-[14%] top-[21%]" style={fl(6, 0, 0, 0.55)} size="w-14 xl:w-16" />
+      <RetroThing src="/retro/alien-monster-anim.webp" className="os-pop absolute right-[3%] top-[27%]" style={fl(0, 0, 0, 0.65)} size="w-14 xl:w-16" float={false} />
+      <RetroRadio className="os-pop absolute right-[13%] top-[35%]" style={fl(-5, 0, 0, 0.75)} size="w-14 xl:w-16" />
+      <RetroThing src="/retro/desktop-computer.webp" className="os-pop absolute right-[13%] top-[64%]" style={fl(4, 0, 0, 0.85)} size="w-16" />
+      <RetroThing src="/retro/rocket-anim.webp" className="os-pop absolute right-[4%] top-[86%]" style={fl(0, 0, 0, 0.95)} size="w-14" float={false} />
     </div>
   );
 }
@@ -297,30 +312,20 @@ function Desktop() {
 /** Phone version: a short strip of draggable desktop items above the headline. */
 function DesktopMobile() {
   return (
-    <div className="relative z-20 mx-auto flex h-24 max-w-sm items-start justify-between px-4 pt-4 lg:hidden" aria-hidden>
-      <Draggable style={fl(-5, 0, 0, 0.1)} className="os-pop">
-        <div className="w-24">
+    <div className="relative z-20 mx-auto flex h-24 max-w-sm items-center justify-between px-5 pt-3 lg:hidden">
+      <RetroPhone style={fl(-8, 0, 0, 0.1)} className="os-pop" size="w-10" label={false} />
+      <RetroThing src="/retro/cat-anim.webp" style={fl(0, 0, 0, 0.2)} className="os-pop" size="w-14" float={false} />
+      <Draggable style={fl(-4, 0, 0, 0.3)} className="os-pop">
+        <div className="w-20">
           <OSWindow title="pixor.png">
-            <div className="grid h-14 place-items-center bg-pixel-yellow">
-              <img src="/mascot/pixor-wave-white.webp" alt="" draggable={false} className="os-wiggle h-12 object-contain" />
+            <div className="grid h-12 place-items-center bg-pixel-yellow">
+              <img src="/mascot/pixor-wave-white.webp" alt="" draggable={false} className="os-wiggle h-10 object-contain" />
             </div>
           </OSWindow>
         </div>
       </Draggable>
-      <Draggable style={fl(3, 0, 0, 0.25)} className="os-pop mt-3">
-        <MapsChip small />
-      </Draggable>
-      <Draggable style={fl(7, 0, 0, 0.4)} className="os-pop">
-        <div className="w-24 overflow-hidden rounded-md border-2 border-ink bg-white shadow-[3px_3px_0_0_#111]">
-          <div className="bg-pixel-pink py-0.5 text-center text-white">
-            <div className="text-[11px] font-black leading-none">HELLO</div>
-            <div className="text-[7px] font-semibold">my name is</div>
-          </div>
-          <div className="py-1.5 text-center font-hand text-base leading-none text-ink">
-            your café<span className="os-caret" />
-          </div>
-        </div>
-      </Draggable>
+      <RetroTv style={fl(6, 0, 0, 0.4)} className="os-pop" size="w-12" />
+      <RetroRadio style={fl(-4, 0, 0, 0.5)} className="os-pop" size="w-12" />
     </div>
   );
 }

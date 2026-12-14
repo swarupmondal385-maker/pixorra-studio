@@ -1,15 +1,13 @@
-# Asset sources and licenses
+# Asset sources and licences
 
-Homepage toys, dream note, review windows and the pricing sky (added Dec 2026).
-
-| Element | Where it lives | Source | License |
+| What | Files | Source | Licence |
 |---|---|---|---|
-| Retro phone, old TV, potted plant | `src/components/site/toys/` | Drawn in code (HTML/CSS/SVG) by Pixorra | Pixorra's own |
-| Running Pixor pixel sprite | `src/components/site/toys/PixorSprite.tsx` | Pixel art drawn in code from Pixorra's own mascot | Pixorra's own |
-| Phone tunes, TV static, water drop, level-up sounds | `src/components/site/toys/chiptune.ts` | Generated live in the browser with the Web Audio API (random notes on a pentatonic scale) | Pixorra's own, no audio files |
-| Clouds and meadow in pricing | `src/components/site/SkyScene.tsx` | Generated SVG shapes and CSS animation | Pixorra's own |
-| Rainbow background and floating tags in the dream note | `src/components/site/DreamNote.tsx`, `src/styles.css` | CSS gradients and animation | Pixorra's own |
-| Review windows | `src/components/site/ReviewsWindows.tsx` | Layout in code; reviews are the same ones already on the site | Pixorra's own |
+| 3D retro objects (phone, radio, TV, desktop computer, floppy disk, videocassette, joystick, wastebasket, file folder, envelope, sparkles) | `public/retro/*.webp` (non `-anim`) | Microsoft Fluent Emoji, 3D style: https://github.com/microsoft/fluentui-emoji | MIT, © Microsoft Corporation |
+| Animated cat, alien monster, rocket, robot, musical notes | `public/retro/*-anim.webp` | Microsoft Fluent Emoji Animated: https://github.com/microsoft/fluentui-emoji-animated | MIT, © Microsoft Corporation |
+| Cloud time-lapse behind pricing | `public/sky/clouds-*.mp4` (fetched at build by `scripts/fetch-sky.mjs`) | Mixkit, "Clouds moving in a blue sky, time-lapse" (clip 7016): https://mixkit.co/free-stock-video/clouds-moving-in-a-blue-sky-time-lapse-7016/ | Mixkit Stock Video Free License (free for commercial use, no attribution required) |
+| Phone and radio tunes, TV static | `src/components/site/toys/chiptune.ts` | Generated in the browser with the Web Audio API | Pixorra's own |
+| Meadow (grass) in pricing | `src/components/site/SkyScene.tsx` | Generated SVG | Pixorra's own |
 
-No third-party images, GIFs, audio, fonts or code were copied for these parts.
-The look takes general inspiration from playful "desktop" style websites; nothing was copied from any of them.
+Images were resized and converted to WebP. Nothing on the site is copied from heyclicky.com; it is only used as a style reference.
+
+The full MIT licence for the Fluent Emoji images is in `public/retro/LICENSE-fluent-emoji.txt`.

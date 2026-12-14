@@ -9,8 +9,7 @@ import { HeroKree8 } from "@/components/site/HeroKree8";
 import { ServicesScroll } from "@/components/site/ServicesScroll";
 import { ProcessFlow } from "@/components/site/ProcessFlow";
 import { ReviewsWindows } from "@/components/site/ReviewsWindows";
-import { ToyDesk } from "@/components/site/ToyDesk";
-import { DreamNote } from "@/components/site/DreamNote";
+import { DreamNotes } from "@/components/site/DreamNotes";
 import { Marquee } from "@/components/site/Marquee";
 
 import { FAQCompact } from "@/components/site/FAQCompact";
@@ -67,9 +66,8 @@ function Index() {
         <HeroKree8 />
         <Marquee />
         <StoryPixorra />
-        <DreamNote />
+        <DreamNotes />
         <WorkShowcase />
-        <ToyDesk />
         <ServicesScroll />
         <ProcessFlow />
         <PricingKree8 />

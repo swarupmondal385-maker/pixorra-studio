@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 // Moving clouds and a meadow for the pricing sky. Drawn in code (SVG + CSS), no image files.
 
 function rng(seed: number) {
@@ -8,56 +9,49 @@ function rng(seed: number) {
   };
 }
 
-/** One fluffy cloud built from overlapping puffs with soft shading underneath. */
-function Cloud({ seed, className = "" }: { seed: number; className?: string }) {
-  const r = rng(seed);
-  const puffs = Array.from({ length: 7 }, (_, i) => {
-    const x = 30 + i * 24 + r() * 10;
-    const rad = 18 + r() * 20 + (i > 1 && i < 5 ? 12 : 0);
-    return { x, y: 72 - rad * 0.55, rad };
-  });
-  const id = `cg${seed}`;
+/**
+ * Real cloud time-lapse behind pricing ("Clouds moving in a blue sky, time-lapse", Mixkit, free licence).
+ * The build copies the clip into /sky; if that copy is missing the browser falls back to Mixkit's own file.
+ * It loads only when pricing is near the screen, and phones get the smaller file.
+ */
+export function SkyVideo() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<{ local: string; remote: string } | null>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const small = window.matchMedia("(max-width: 767px)").matches;
+    const q = small ? "360" : "720";
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setSrc({ local: `/sky/clouds-${q}.mp4`, remote: `https://assets.mixkit.co/videos/7016/7016-${q}.mp4` });
+        io.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || !src) return;
+    v.load();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => undefined);
+  }, [src]);
   return (
-    <svg viewBox="0 0 230 100" className={className} aria-hidden>
-      <defs>
-        <radialGradient id={id} cx="45%" cy="30%" r="75%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="65%" stopColor="#f6fbff" />
-          <stop offset="100%" stopColor="#cfe6f7" />
-        </radialGradient>
-      </defs>
-      <ellipse cx="115" cy="80" rx="95" ry="14" fill="#cfe6f7" opacity="0.9" />
-      {puffs.map((p, i) => (
-        <circle key={i} cx={p.x} cy={p.y} r={p.rad} fill={`url(#${id})`} />
-      ))}
-      <rect x="22" y="70" width="186" height="14" rx="7" fill="#f3f9ff" />
-    </svg>
-  );
-}
-
-const CLOUDS = [
-  { seed: 7, top: "4%", w: "w-40 md:w-64", d: 70, delay: 0, o: 0.95 },
-  { seed: 21, top: "18%", w: "w-28 md:w-44", d: 95, delay: 40, o: 0.8 },
-  { seed: 42, top: "38%", w: "w-48 md:w-72", d: 85, delay: 20, o: 0.9 },
-  { seed: 63, top: "58%", w: "w-32 md:w-52", d: 110, delay: 70, o: 0.75 },
-  { seed: 88, top: "10%", w: "w-24 md:w-36", d: 120, delay: 90, o: 0.7 },
-];
-
-export function SkyClouds() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {CLOUDS.map((c) => (
-        <div
-          key={c.seed}
-          className="sky-cloud"
-          style={{ top: c.top, opacity: c.o, animationDuration: `${c.d}s`, animationDelay: `-${c.delay}s` }}
-        >
-          <div className={c.w}>
-            <Cloud seed={c.seed} className="w-full drop-shadow-[0_6px_10px_rgba(30,90,150,0.15)]" />
-          </div>
-        </div>
-      ))}
-    </div>
+    <video
+      ref={ref}
+      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-hidden
+    >
+      {src && <source src={src.local} type="video/mp4" />}
+      {src && <source src={src.remote} type="video/mp4" />}
+    </video>
   );
 }
 

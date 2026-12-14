@@ -1,5 +1,5 @@
 import { Draggable } from "./Draggable";
-import { Meadow, SkyClouds } from "./SkyScene";
+import { Meadow, SkyVideo } from "./SkyScene";
 import { useState } from "react";
 import { Check, Clock, Crown, Gift, MessageCircle, Minus, Plus, ShieldCheck } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
@@ -217,7 +217,7 @@ export function PricingKree8() {
       </div>
 
       <div className="sky-panel relative mx-2 mt-10 overflow-hidden rounded-[1.75rem] border-2 border-ink pb-28 pt-9 shadow-[6px_6px_0_0_#111] md:mx-6 md:mt-20 md:rounded-[2.25rem] md:pb-40 md:pt-14">
-      <SkyClouds />
+      <SkyVideo />
       <div className="reveal relative mx-auto max-w-4xl px-5 text-center md:px-8">
         <span className="os-kicker">Pricing</span>
         <Draggable className="absolute -top-2 right-3 hidden sm:block md:right-8" style={{ zIndex: 5 }}>
