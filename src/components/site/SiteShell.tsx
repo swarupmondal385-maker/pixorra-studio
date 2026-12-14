@@ -28,7 +28,7 @@ const NAV = [
 ];
 const PAGES = [
   { href: "/playground", label: "Playground", icon: Gamepad2, badge: "Play", tile: "bg-[#ff2d55]" },
-  { href: "/partner", label: "Partner", icon: HandCoins, badge: "Earn", tile: "bg-[#34c759]" },
+  { href: "/partner", label: "Partner", icon: HandCoins, tile: "bg-[#34c759]" },
   { href: "/donate", label: "Pixorra Cares", icon: Heart, tile: "bg-[#30b0c7]" },
 ];
 const WA = "https://wa.me/918927840261?text=Hi%20Pixorra!%20I%20want%20to%20grow%20my%20business.";

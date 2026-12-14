@@ -1,18 +1,33 @@
+import { useId, type CSSProperties } from "react";
+
 /** Fountain-pen style signature: the name writes itself left to right, then a looping
  *  flourish is drawn under it. Black ink with a slight wobble and bleed so it reads as a
  *  real pen stroke rather than a typed font. Animations start when a parent `.reveal`
  *  gets `is-visible`. Everything sits inside a padded viewBox so no stroke gets clipped. */
-export function Signature({ className = "" }: { className?: string }) {
+export function Signature({
+  className = "",
+  name = "Swarup",
+  delay = 0,
+}: {
+  className?: string;
+  name?: string;
+  /** Seconds to wait before this signature starts writing (for a second signer). */
+  delay?: number;
+}) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const ink = `sig-ink-${uid}`;
+  const reveal = `sig-reveal-${uid}`;
   return (
     <svg
       viewBox="0 0 330 170"
       role="img"
-      aria-label="Signature of Swarup"
+      aria-label={`Signature of ${name}`}
+      style={{ "--sig-delay": `${delay}s` } as CSSProperties}
       className={`overflow-visible ${className}`}
     >
       <defs>
         {/* Ink: tiny wobble + soft bleed, like wet ink on paper */}
-        <filter id="sig-ink" x="-10%" y="-20%" width="120%" height="140%">
+        <filter id={ink} x="-10%" y="-20%" width="120%" height="140%">
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.9"
@@ -25,22 +40,22 @@ export function Signature({ className = "" }: { className?: string }) {
           <feComposite in="b" in2="d" operator="over" />
         </filter>
         {/* Reveal mask that sweeps left to right, so the name looks hand-written */}
-        <mask id="sig-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="330" height="170">
+        <mask id={reveal} maskUnits="userSpaceOnUse" x="0" y="0" width="330" height="170">
           <rect className="sig-sweep" x="-20" y="0" width="370" height="170" fill="#fff" />
         </mask>
       </defs>
 
-      <g filter="url(#sig-ink)" fill="#0d0d12" stroke="#0d0d12">
+      <g filter={`url(#${ink})`} fill="#0d0d12" stroke="#0d0d12">
         <text
           x="36"
           y="104"
-          mask="url(#sig-reveal)"
+          mask={`url(#${reveal})`}
           className="font-sign"
           fontSize="104"
           stroke="none"
           transform="rotate(-6 190 90)"
         >
-          Swarup
+          {name}
         </text>
 
         {/* Flourish: sweeps back from the p, loops under the name and kicks up past the S */}

@@ -36,9 +36,9 @@ import {
 } from "@/lib/partner";
 import { partnerApplicationSchema, referralSchema } from "@/lib/partner-forms";
 
-const TITLE = `Pixorra Partner Program | Earn up to ${inr(MAX_REWARD)} per client`;
+const TITLE = "Pixorra Partners | Make the introduction, we do the rest";
 const DESC =
-  "Introduce a local business to Pixorra Studio. When they buy a website, you get paid by UPI. Free to join, no selling needed.";
+  `Know a business that deserves to be found? Introduce it to Pixorra Studio. If it becomes a client, we say thank you with a referral fee of up to ${inr(MAX_REWARD)}.`;
 
 export const Route = createFileRoute("/partner")({
   component: PartnerPage,
@@ -64,56 +64,57 @@ const WHO = [
   {
     icon: GraduationCap,
     title: "College students",
-    text: "Your uncle's shop, your friend's café, your gym trainer. You already know them.",
+    text: "Your uncle's shop, your friend's café, your gym trainer. The network is already in your phone.",
     tint: "bg-[#ffe3f1]",
   },
   {
     icon: Briefcase,
     title: "Freelancers & designers",
-    text: "Clients ask you for a website you don't build. Send them to us and earn.",
+    text: "Clients ask for a website you don't build. Hand them to a team you can vouch for.",
     tint: "bg-[#e3f6ff]",
   },
   {
     icon: Users,
     title: "CAs, tutors, agents",
-    text: "Anyone who meets business owners every week.",
+    text: "You meet business owners every week. Some of them have been asking who builds websites.",
     tint: "bg-[#fff6d6]",
   },
   {
     icon: Store,
     title: "Family business circles",
-    text: "Markets, associations, the WhatsApp group your dad is in.",
+    text: "Trade associations, market committees, and the family WhatsApp group that never sleeps.",
     tint: "bg-[#e6fbe9]",
   },
 ];
 
 const HOW = [
-  ["Apply", "Fill the 2-minute form. Your partner code appears at once, and you send it to us on WhatsApp."],
-  ["Introduce", "Tell a business owner about Pixorra, or send them your partner link."],
-  ["Register", "Add the business in the “Refer a business” form so it's locked to you."],
-  ["We close", "We call them, show a free demo website in 48 hours and do all the selling."],
-  ["Get paid", "When they buy a website plan, the money reaches your UPI within 7 days."],
+  ["Join", "Fill the short form. Your partner code appears right away, and you send it to us on WhatsApp so we can say hello."],
+  ["Introduce", "Mention Pixorra to a business owner, or share your personal link with them."],
+  ["Record it", "Add the business under “Introduce a business”, so the introduction is noted in your name."],
+  ["We take over", "We call them, build a free demo website in 48 hours and handle every conversation."],
+  ["We say thanks", "If they choose a website plan, your referral fee is transferred within 7 days of their payment."],
 ] as const;
 
 const RULES = [
-  "You earn when the business buys a website plan (Growth or Growth Max). Meetings, demos and the monthly content plan don't pay.",
-  "The reward is paid once the client has paid in full. For EMI clients, half after the down payment and half after the 6th EMI.",
-  "The first partner to register a business owns it for 90 days.",
+  "A referral fee applies when the business chooses a website plan (Growth or Growth Max). Calls, demos and the monthly content plan don't carry a fee.",
+  "The fee is transferred once the client has paid in full. For EMI clients, half after the down payment and half after the sixth instalment.",
+  "The first partner to record a business is credited with it for 90 days.",
   "The business must be new to Pixorra: not a current client, and not contacted by us in the last 60 days.",
   "Your own business doesn't count. A family member's business does.",
-  "If a client gets a refund, the reward for that deal is cancelled.",
-  "Partners only introduce. Please don't quote prices, promise discounts or say you work for Pixorra.",
-  "You must be 18 or older, and the UPI account must be in your own name.",
+  "If a client is refunded, the fee for that introduction falls away too.",
+  "Partners introduce; Pixorra advises. Please don't quote prices, promise discounts or present yourself as Pixorra staff.",
+  "You must be 18 or older, and the fee is sent to a bank or UPI account in your own name.",
 ];
 
 const FAQS: [string, string][] = [
-  ["Do I need to sell anything?", "No. You introduce, we pitch, demo and close. You never have to convince anyone."],
-  ["Is there a joining fee?", "Never. The program is completely free."],
-  ["When do I get paid?", "Within 7 days of the client's full payment, straight to your UPI."],
+  ["Do I need to sell anything?", "No. You make the introduction; our team handles the conversation from there. Nobody has to be convinced."],
+  ["Is this one of those schemes?", "No. There is nothing to buy, no team to build and no target to hit. It's a plain referral fee, the same way many agencies and professionals thank people who send good work their way."],
+  ["Is there a joining fee?", "None, now or later."],
+  ["When is the fee transferred?", "Within 7 days of the client's full payment."],
   ["Can I refer businesses outside Kolkata?", "Yes, anywhere in India. We work with businesses online too."],
-  ["What if two people refer the same business?", "The first partner to register it in the form gets the reward."],
-  ["Do I pay tax on this?", "It's your income. Once your rewards grow, we may ask for your PAN for our records and any TDS rules."],
-  ["How many businesses can I refer?", "No limit. Ten clients on Growth Max is ₹1,00,000."],
+  ["What if two people introduce the same business?", "The first partner to record it in the form is credited."],
+  ["Do I pay tax on this?", "It counts as your income. If your fees add up over the year, we may ask for your PAN to keep our records and any TDS rules in order."],
+  ["How many businesses can I introduce?", "As many as are a genuine fit. One warm introduction beats ten cold ones."],
 ];
 
 const BUSINESS_TYPES = [
@@ -145,7 +146,7 @@ function PartnerPage() {
         <Rules />
         <Faq />
         <Forms />
-        <FooterKree8 showPartner={false} />
+        <FooterKree8 />
         <FloatingWhatsApp />
       </main>
     </SiteShell>
@@ -169,34 +170,35 @@ function Hero() {
     <section className="bg-background">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 sm:pt-14 md:grid-cols-[1.3fr_1fr] md:items-center md:px-10 md:pb-24 md:pt-20">
         <div>
-          <Kicker>PIXORRA PARTNER PROGRAM</Kicker>
+          <Kicker>PIXORRA PARTNERS</Kicker>
           <h1 className="reveal mt-5 font-display text-[2.4rem] font-bold leading-[1.04] tracking-[-0.035em] text-ink sm:text-6xl md:text-[4.1rem]">
-            Earn up to <MarkerHighlight>{inr(MAX_REWARD)}</MarkerHighlight> for every business you
-            bring to Pixorra.
+            Know a business that deserves to be <MarkerHighlight>found</MarkerHighlight>? Introduce
+            us.
           </h1>
           <p className="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl">
-            You know business owners who need a better website. Introduce them. We do the demo, the
-            pitch and the work. You get paid by UPI.
+            Every city has a great café with a forgettable website. Point us to one. We handle the
+            call, the free demo and the build. If they become a client, we thank you with a referral
+            fee of up to {inr(MAX_REWARD)}.
           </p>
           <p className="reveal mt-2 font-hand text-[1.7rem] leading-tight text-ink/80">
-            Aap sirf milwao, pitch hum karenge.
+            Aap bas milwaiye, baaki hum sambhaal lenge.
           </p>
           <div className="reveal mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="#apply"
               className="btn-lift inline-flex h-13 min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-7 text-base font-bold text-ink shadow-pixel"
             >
-              Apply in 2 minutes <ArrowRight className="h-4 w-4" />
+              Join as a partner <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#refer"
               className="btn-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white px-6 font-bold text-ink shadow-pixel"
             >
-              Refer a business
+              Introduce a business
             </a>
           </div>
           <ul className="reveal mt-7 flex flex-wrap gap-2">
-            {["Free to join", "No selling needed", "Paid by UPI"].map((b) => (
+            {["Free to join", "No selling, no targets", "Fixed, transparent fees"].map((b) => (
               <li
                 key={b}
                 className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 py-1 text-sm font-semibold text-ink/70"
@@ -218,10 +220,10 @@ function Hero() {
           <div className="relative rounded-[2rem] border-2 border-ink bg-cream p-6 pt-7 shadow-pixel">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
-                Partner wallet
+                Referral fee
               </span>
               <span className="rounded-full bg-pixel-green/20 px-2 py-0.5 text-[11px] font-bold text-ink/70">
-                UPI
+                Per client
               </span>
             </div>
             <ul className="mt-5 space-y-3">
@@ -236,10 +238,7 @@ function Hero() {
               ))}
             </ul>
             <p className="mt-4 text-xs font-semibold text-ink/45">
-              Example: one Growth + one Growth Max client ={" "}
-              <span className="text-ink">
-                {inr(PARTNER_REWARDS.reduce((s, r) => s + r.reward, 0))}
-              </span>
+              Transferred within 7 days of the client's full payment.
             </p>
           </div>
         </div>
@@ -253,7 +252,7 @@ function Who() {
     <section className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
         <Kicker>WHO IT'S FOR</Kicker>
-        <H2>If you know people who run a business, you can earn.</H2>
+        <H2>For people whose phone has a few business owners in it.</H2>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {WHO.map(({ icon: Icon, title, text, tint }) => (
             <div
@@ -278,7 +277,7 @@ function How() {
     <section id="how" className="scroll-mt-24 bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
         <Kicker>HOW IT WORKS</Kicker>
-        <H2>Five steps. You do two of them.</H2>
+        <H2>Five steps. Yours take a few minutes.</H2>
         <ol className="mt-10 grid gap-4 md:grid-cols-5">
           {HOW.map(([title, text], i) => {
             const yours = i < 3;
@@ -318,8 +317,8 @@ function Earn() {
   return (
     <section className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-4xl px-5 md:px-10">
-        <Kicker>WHAT YOU EARN</Kicker>
-        <H2>A fixed reward for every website client.</H2>
+        <Kicker>THE THANK-YOU</Kicker>
+        <H2>A fixed referral fee for every website client.</H2>
         <div className="reveal mt-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-white shadow-pixel">
           {PARTNER_REWARDS.map((r, i) => (
             <div
@@ -333,7 +332,7 @@ function Earn() {
                 <div className="text-sm text-ink/55">Client pays {inr(r.price)} one-time</div>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-sm font-semibold text-ink/50">You earn</span>
+                <span className="text-sm font-semibold text-ink/50">Referral fee</span>
                 <span className="font-display text-3xl font-bold tracking-tight text-ink">
                   {inr(r.reward)}
                 </span>
@@ -342,7 +341,7 @@ function Earn() {
           ))}
         </div>
         <p className="reveal mt-5 text-center text-sm text-ink/55">
-          Rewards apply to website plans. The monthly content plan doesn't earn a reward.
+          Fees apply to website plans only. The monthly content plan doesn't carry a fee.
         </p>
       </div>
     </section>
@@ -351,15 +350,15 @@ function Earn() {
 
 function Kit() {
   const items = [
-    [BadgeCheck, "Your partner code and link", "Like P-RIYA-210: your name and the last 3 digits of your number, made the moment you apply. Anyone who opens your link is tagged to you."],
-    [MessageCircle, "Ready WhatsApp messages", "In Hinglish and English. Copy, paste, send."],
-    [Video, "The Pixorra promo video", "A 1:45 film that explains what we do better than any pitch."],
+    [BadgeCheck, "Your partner code and link", "Like P-RIYA-210: your name and the last 3 digits of your number, ready the moment you join. Anyone who opens your link is noted as your introduction."],
+    [MessageCircle, "Ready WhatsApp messages", "Short, polite introductions in Hinglish and English. Copy, paste, send."],
+    [Video, "The Pixorra promo video", "A 1:45 film that explains Pixorra better than any pitch could."],
   ] as const;
   return (
     <section className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
-        <Kicker>YOUR PARTNER KIT</Kicker>
-        <H2>Everything you need to introduce us.</H2>
+        <Kicker>YOUR KIT</Kicker>
+        <H2>Everything you need for a good introduction.</H2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {items.map(([Icon, title, text]) => (
             <div
@@ -381,8 +380,8 @@ function Rules() {
   return (
     <section className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-3xl px-5 md:px-10">
-        <Kicker>THE RULES, IN PLAIN WORDS</Kicker>
-        <H2>Simple and fair.</H2>
+        <Kicker>THE FINE PRINT, IN LARGE PRINT</Kicker>
+        <H2>Clear, fair and written down.</H2>
         <ol className="reveal mt-10 space-y-3">
           {RULES.map((r, i) => (
             <li
@@ -513,7 +512,7 @@ function Forms() {
       <span id="refer" className="block scroll-mt-20" />
       <div className="mx-auto max-w-3xl px-5 md:px-10">
         <Kicker>JOIN THE PROGRAM</Kicker>
-        <H2>Start earning this week.</H2>
+        <H2>Start with one good introduction.</H2>
 
         <div
           role="tablist"
@@ -521,8 +520,8 @@ function Forms() {
         >
           {(
             [
-              ["apply", "Become a partner"],
-              ["refer", "Refer a business"],
+              ["apply", "Join as a partner"],
+              ["refer", "Introduce a business"],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -630,7 +629,7 @@ function CodeReveal({ name, code, wa }: { name: string; code: string; wa: string
       <div className="mt-7 border-t-2 border-dashed border-ink/10 pt-5">
         <p className="text-sm font-bold text-ink">Then start sharing</p>
         <p className="mt-1 text-sm text-ink/60">
-          Send business owners this ready message with your link. Anyone who opens it is tagged to you.
+          Send business owners this ready message with your link. Anyone who opens it is noted as your introduction.
         </p>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(intro)}`}
@@ -934,8 +933,8 @@ function ReferForm() {
         </Tick>
       </div>
       <div className="flex items-center gap-2 text-xs text-ink/50">
-        <IndianRupee className="h-3.5 w-3.5" /> You earn when they buy a website plan. First to
-        register a business owns it for 90 days.
+        <IndianRupee className="h-3.5 w-3.5" /> A referral fee applies when they choose a website plan.
+        The first partner to record a business is credited for 90 days.
       </div>
       <SubmitButton status={status}>Register business</SubmitButton>
     </form>

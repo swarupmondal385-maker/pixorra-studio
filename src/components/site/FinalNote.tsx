@@ -3,7 +3,26 @@ import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { MarkerHighlight } from "./MarkerHighlight";
 import { Signature } from "./Signature";
 
-/** kree8-style final note with founder sign-off. */
+const TEAM = [
+  {
+    name: "Swarup",
+    role: "founder and CEO",
+    title: "Founder & CEO, Pixorra Studio",
+    short: "CEO",
+    photo: "/founder-swarup.webp",
+    tag: "bg-pixel-pink",
+  },
+  {
+    name: "Sumjit",
+    role: "CTO",
+    title: "CTO, Pixorra Studio",
+    short: "CTO",
+    photo: "/cto-sumjit.webp",
+    tag: "bg-[#3b82f6]",
+  },
+];
+
+/** kree8-style final note, signed by the founder and the CTO. */
 export function FinalNote() {
   return (
     <section className="relative overflow-hidden bg-cream pb-24 pt-20 md:pb-32 md:pt-28">
@@ -47,25 +66,39 @@ export function FinalNote() {
             </MarkerHighlight>
           </p>
 
-          {/* Founder sign-off */}
-          <div className="mt-12">
-            <Signature className="-ml-2 w-[250px] sm:w-[300px]" />
-            <div className="mt-1 flex items-center gap-3.5">
-              <img
-                src="/founder-swarup.webp"
-                alt="Swarup, founder and CEO of Pixorra Studio"
-                loading="lazy"
-                width={64}
-                height={64}
-                className="h-16 w-16 shrink-0 rounded-full shadow-[0_10px_30px_-10px_rgba(17,17,17,0.45)] ring-4 ring-white"
-              />
-              <div className="min-w-0">
-                <div className="font-display text-base font-bold text-ink">Swarup</div>
-                <div className="text-sm font-semibold text-ink/55">
-                  Founder &amp; CEO, Pixorra Studio
-                </div>
-              </div>
-            </div>
+          {/* Sign-off from the two people who run Pixorra */}
+          <div className="mt-12 grid max-w-2xl grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
+            {TEAM.map((p, i) => (
+              <figure key={p.name} className="min-w-0">
+                <Signature
+                  name={p.name}
+                  delay={i * 1.2}
+                  className="-ml-2 w-[230px] sm:w-[260px]"
+                />
+                <figcaption className="mt-1 flex items-center gap-3.5">
+                  <span className="relative shrink-0">
+                    <img
+                      src={p.photo}
+                      alt={`${p.name}, ${p.role} of Pixorra Studio`}
+                      loading="lazy"
+                      width={64}
+                      height={64}
+                      className="h-16 w-16 rounded-full object-cover shadow-[0_10px_30px_-10px_rgba(17,17,17,0.45)] ring-4 ring-white"
+                    />
+                    <span
+                      aria-hidden
+                      className={`absolute -bottom-1 -right-1 rounded-full border-2 border-white px-1.5 py-0.5 font-pixel text-[7px] leading-none text-white ${p.tag}`}
+                    >
+                      {p.short}
+                    </span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-base font-bold text-ink">{p.name}</span>
+                    <span className="block text-sm font-semibold text-ink/55">{p.title}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
