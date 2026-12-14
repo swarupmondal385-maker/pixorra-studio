@@ -6,6 +6,8 @@ import {
   Briefcase,
   Check,
   ChevronDown,
+  Copy,
+  Share2,
   GraduationCap,
   IndianRupee,
   Loader2,
@@ -21,7 +23,16 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { FooterKree8 } from "@/components/site/FooterKree8";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { MarkerHighlight } from "@/components/site/MarkerHighlight";
-import { MAX_REWARD, PARTNER_REWARDS, inr, waLink } from "@/lib/partner";
+import {
+  MAX_REWARD,
+  PARTNER_REWARDS,
+  inr,
+  myCode,
+  partnerLink,
+  rememberMyCode,
+  waLink,
+  waMessage,
+} from "@/lib/partner";
 import {
   partnerApplicationSchema,
   referralSchema,
@@ -80,7 +91,7 @@ const WHO = [
 ];
 
 const HOW = [
-  ["Apply", "Fill the 2-minute form. We call you on WhatsApp and send your partner code."],
+  ["Apply", "Fill the 2-minute form. Your partner code appears at once, and you send it to us on WhatsApp."],
   ["Introduce", "Tell a business owner about Pixorra, or send them your partner link."],
   ["Register", "Add the business in the “Refer a business” form so it's locked to you."],
   ["We close", "We call them, show a free demo website in 48 hours and do all the selling."],
@@ -343,7 +354,7 @@ function Earn() {
 
 function Kit() {
   const items = [
-    [BadgeCheck, "Your partner code and link", "Like PX-RIYA21. Anyone who opens your link is tagged to you."],
+    [BadgeCheck, "Your partner code and link", "Like P-RIYA-001, made the moment you apply. Anyone who opens your link is tagged to you."],
     [MessageCircle, "Ready WhatsApp messages", "In Hinglish and English. Copy, paste, send."],
     [Video, "The Pixorra promo video", "A 1:45 film that explains what we do better than any pitch."],
   ] as const;
@@ -540,31 +551,135 @@ function Forms() {
   );
 }
 
-function Done({ title, text, wa }: { title: string; text: string; wa: string }) {
-  const ref = useRef<HTMLDivElement>(null);
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [done, setDone] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setDone(true);
+          setTimeout(() => setDone(false), 1800);
+        } catch {
+          /* clipboard blocked */
+        }
+      }}
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-ink bg-white px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-yellow-cta"
+    >
+      {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : <Copy className="h-3.5 w-3.5" />}
+      {done ? "Copied" : label}
+    </button>
+  );
+}
+
+function useScrollIntoView<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   useEffect(() => {
     ref.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }, []);
+  return ref;
+}
+
+/** Shown after Apply: the partner's code, the one tap that sends the application, and their kit. */
+function CodeReveal({ name, code, wa }: { name: string; code: string; wa: string }) {
+  const ref = useScrollIntoView<HTMLDivElement>();
+  const link = partnerLink(code);
+  const intro = `Namaste! 🙏 Pixorra Studio local businesses ke liye website, Google aur WhatsApp setup karta hai, aur 48 ghante mein free demo dikhata hai. Ek baar zaroor dekhiye: ${link}`;
   return (
-    <div ref={ref} className="py-6 text-center" role="status">
-      <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-yellow-cta shadow-pixel">
-        <PartyPopper className="h-7 w-7 text-ink" />
-      </span>
-      <h3 className="mt-5 font-display text-2xl font-bold text-ink">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-ink/65">{text}</p>
+    <div ref={ref} className="py-2" role="status">
+      <div className="flex items-center gap-3">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-ink bg-yellow-cta shadow-pixel">
+          <PartyPopper className="h-6 w-6 text-ink" />
+        </span>
+        <div>
+          <p className="font-pixel text-[9px] tracking-wider text-ink/50">ONE LAST STEP</p>
+          <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-ink">
+            Welcome aboard, {name.split(" ")[0]}!
+          </h3>
+        </div>
+      </div>
+
+      <div className="mt-6 rounded-[1.5rem] border-2 border-ink bg-cream p-5 shadow-pixel">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
+              Your partner code
+            </div>
+            <div className="mt-1 font-display text-[2.1rem] font-bold leading-none tracking-wide text-ink sm:text-4xl">
+              {code}
+            </div>
+          </div>
+          <CopyButton text={code} label="Copy" />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-ink/15 bg-white px-3 py-2">
+          <span className="truncate text-sm font-semibold text-ink/70">{link.replace("https://", "")}</span>
+          <CopyButton text={link} label="Copy link" />
+        </div>
+      </div>
+
       <a
         href={wa}
         target="_blank"
         rel="noreferrer"
-        className="btn-lift mt-6 inline-flex h-12 items-center gap-2 rounded-full border-2 border-ink bg-white px-6 font-bold text-ink shadow-pixel"
+        className="btn-lift mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-[#25D366] text-base font-bold text-ink shadow-pixel"
       >
-        <MessageCircle className="h-4 w-4 text-pixel-green" /> Message us on WhatsApp
+        <MessageCircle className="h-5 w-5" /> Send my application on WhatsApp
+      </a>
+      <p className="mt-2 text-center text-xs text-ink/50">
+        Your details and code are already typed in. Just press send, and we'll confirm within a day.
+      </p>
+
+      <div className="mt-7 border-t-2 border-dashed border-ink/10 pt-5">
+        <p className="text-sm font-bold text-ink">Then start sharing</p>
+        <p className="mt-1 text-sm text-ink/60">
+          Send business owners this ready message with your link. Anyone who opens it is tagged to you.
+        </p>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(intro)}`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-flex h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-5 text-sm font-bold text-ink"
+        >
+          <Share2 className="h-4 w-4" /> Share my link on WhatsApp
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function ReferralReady({ business, wa }: { business: string; wa: string }) {
+  const ref = useScrollIntoView<HTMLDivElement>();
+  return (
+    <div ref={ref} className="py-4 text-center" role="status">
+      <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border-2 border-ink bg-yellow-cta shadow-pixel">
+        <PartyPopper className="h-7 w-7 text-ink" />
+      </span>
+      <h3 className="mt-5 font-display text-2xl font-bold text-ink">One tap to lock {business}</h3>
+      <p className="mx-auto mt-2 max-w-md text-[15px] leading-relaxed text-ink/65">
+        Send the details to us on WhatsApp. The first partner to register a business owns it for 90 days.
+      </p>
+      <a
+        href={wa}
+        target="_blank"
+        rel="noreferrer"
+        className="btn-lift mx-auto mt-6 flex h-14 w-full max-w-sm items-center justify-center gap-2 rounded-full border-2 border-ink bg-[#25D366] text-base font-bold text-ink shadow-pixel"
+      >
+        <MessageCircle className="h-5 w-5" /> Send referral on WhatsApp
       </a>
     </div>
   );
 }
 
-function SubmitButton({ status, children }: { status: Status; children: ReactNode }) {
+function SubmitButton({
+  status,
+  children,
+  busy = "Sending...",
+}: {
+  status: Status;
+  children: ReactNode;
+  busy?: string;
+}) {
   return (
     <>
       <button
@@ -573,7 +688,7 @@ function SubmitButton({ status, children }: { status: Status; children: ReactNod
         className="btn-lift inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-yellow-cta px-6 font-bold text-ink shadow-pixel disabled:opacity-60 sm:w-auto"
       >
         {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-        {children}
+        {status === "sending" ? busy : children}
       </button>
       {status === "error" && (
         <p className="mt-3 text-sm font-semibold text-[#e0294a]">
@@ -601,6 +716,7 @@ function ApplyForm() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [code, setCode] = useState("");
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((p) => ({ ...p, [k]: v }));
 
   async function onSubmit(e: FormEvent) {
@@ -611,26 +727,39 @@ function ApplyForm() {
       const errs = errorsFrom(parsed.error.issues);
       for (const k of Object.keys(errs)) if (friendly[k]) errs[k] = friendly[k];
       setErrors(errs);
+      document.getElementById(`p-${Object.keys(errs)[0]}`)?.focus();
       return;
     }
     setErrors({});
     setStatus("sending");
     try {
-      await submitPartnerForm({ data });
+      const res = await submitPartnerForm({ data });
+      if (!res.code) throw new Error("no code");
+      setCode(res.code);
+      rememberMyCode(res.code);
       setStatus("done");
     } catch {
       setStatus("error");
     }
   }
 
-  if (status === "done")
-    return (
-      <Done
-        title="Application received"
-        text={`Thanks, ${f.name.split(" ")[0]}! We'll message you on WhatsApp within a day with your partner code.`}
-        wa={waLink(`Hi Pixorra! I just applied to the Partner Program. My name is ${f.name}.`)}
-      />
+  if (status === "done" && code) {
+    const wa = waLink(
+      waMessage("Hi Pixorra! 👋 I want to join the Partner Program.", [
+        ["Partner code", code],
+        ["Name", f.name],
+        ["WhatsApp", f.whatsapp],
+        ["Email", f.email],
+        ["City", f.city],
+        ["I am a", f.role],
+        ["College", f.role === "Student" ? f.college : ""],
+        ["Businesses I know", f.businessTypes.join(", ")],
+        ["Instagram / LinkedIn", f.social],
+        ["Intro video", f.video],
+      ]),
     );
+    return <CodeReveal name={f.name} code={code} wa={wa} />;
+  }
 
   const err = (k: string) => errors[k];
   return (
@@ -639,8 +768,8 @@ function ApplyForm() {
         <Field label="Full name" name="p-name" error={err("name")}>
           <input id="p-name" className={inputCls} value={f.name} onChange={(e) => set("name", e.target.value)} autoComplete="name" aria-invalid={!!err("name")} />
         </Field>
-        <Field label="WhatsApp number" name="p-wa" error={err("whatsapp")}>
-          <input id="p-wa" className={inputCls} value={f.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} inputMode="tel" autoComplete="tel" placeholder="98765 43210" aria-invalid={!!err("whatsapp")} />
+        <Field label="WhatsApp number" name="p-whatsapp" error={err("whatsapp")}>
+          <input id="p-whatsapp" className={inputCls} value={f.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} inputMode="tel" autoComplete="tel" placeholder="98765 43210" aria-invalid={!!err("whatsapp")} />
         </Field>
         <Field label="Email" name="p-email" error={err("email")}>
           <input id="p-email" type="email" className={inputCls} value={f.email} onChange={(e) => set("email", e.target.value)} autoComplete="email" aria-invalid={!!err("email")} />
@@ -700,11 +829,10 @@ function ApplyForm() {
         Tell us about yourself in Hindi or English. No link? You can send the video on WhatsApp later.
       </p>
 
-      {/* honeypot */}
       <input tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={f.website} onChange={(e) => set("website", e.target.value)} name="website" />
 
       <div className="space-y-3 rounded-2xl bg-cream p-4">
-        <Tick name="p-18" checked={f.is18} onChange={(v) => set("is18", v)} error={err("is18")}>
+        <Tick name="p-is18" checked={f.is18} onChange={(v) => set("is18", v)} error={err("is18")}>
           I am 18 or older.
         </Tick>
         <Tick name="p-agree" checked={f.agree} onChange={(v) => set("agree", v)} error={err("agree")}>
@@ -713,7 +841,9 @@ function ApplyForm() {
         </Tick>
       </div>
 
-      <SubmitButton status={status}>Apply as partner</SubmitButton>
+      <SubmitButton status={status} busy="Making your code...">
+        Apply and get my code
+      </SubmitButton>
     </form>
   );
 }
@@ -734,6 +864,12 @@ function ReferForm() {
   const [status, setStatus] = useState<Status>("idle");
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((p) => ({ ...p, [k]: v }));
 
+  // Fill in the code of a partner who applied on this phone.
+  useEffect(() => {
+    const c = myCode();
+    if (c) setF((p) => (p.partnerCode ? p : { ...p, partnerCode: c }));
+  }, []);
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     const data = { kind: "referral" as const, ...f };
@@ -748,30 +884,37 @@ function ReferForm() {
     setStatus("sending");
     try {
       await submitPartnerForm({ data });
-      setStatus("done");
     } catch {
-      setStatus("error");
+      /* WhatsApp carries the referral even if the sheet save fails */
     }
+    setStatus("done");
   }
 
-  if (status === "done")
-    return (
-      <Done
-        title="Business registered"
-        text={`${f.businessName} is now locked to ${f.partnerCode.toUpperCase()} for 90 days. We'll call the owner soon and keep you posted.`}
-        wa={waLink(`Hi Pixorra! I just referred ${f.businessName}. My partner code is ${f.partnerCode.toUpperCase()}.`)}
-      />
+  if (status === "done") {
+    const wa = waLink(
+      waMessage("Hi Pixorra! 🤝 New business referral.", [
+        ["Partner code", f.partnerCode.trim().toUpperCase()],
+        ["Business", f.businessName],
+        ["Owner", f.ownerName],
+        ["Owner's phone", f.ownerPhone],
+        ["City / area", f.city],
+        ["Type", f.businessType],
+        ["They need", f.need],
+        ["Owner knows you'll call", "Yes"],
+      ]),
     );
+    return <ReferralReady business={f.businessName} wa={wa} />;
+  }
 
   const err = (k: string) => errors[k];
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-5">
       <p className="rounded-2xl bg-cream px-4 py-3 text-sm text-ink/70">
-        For approved partners. Don't have a code yet?{" "}
-        <a href="#apply" className="font-bold text-ink underline underline-offset-2">Apply first</a>.
+        For partners with a code. Don't have one yet?{" "}
+        <a href="#apply" className="font-bold text-ink underline underline-offset-2">Apply first</a>, it takes 2 minutes.
       </p>
       <Field label="Your partner code" name="r-code" error={err("partnerCode")}>
-        <input id="r-code" className={`${inputCls} uppercase`} value={f.partnerCode} onChange={(e) => set("partnerCode", e.target.value)} placeholder="PX-RIYA21" aria-invalid={!!err("partnerCode")} />
+        <input id="r-code" className={`${inputCls} uppercase`} value={f.partnerCode} onChange={(e) => set("partnerCode", e.target.value)} placeholder="P-RIYA-001" aria-invalid={!!err("partnerCode")} />
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Business name" name="r-biz" error={err("businessName")}>

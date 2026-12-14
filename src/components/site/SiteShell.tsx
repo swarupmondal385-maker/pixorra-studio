@@ -41,7 +41,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const [active, setActive] = useState("top");
   const [path, setPath] = useState("/");
   useEffect(() => setPath(window.location.pathname), []);
-  // Partner referral links (?ref=PX-XXXX): remember the code and tag WhatsApp taps with it.
+  // Partner referral links (?ref=P-NAME-001): remember the code and tag WhatsApp taps with it.
   useEffect(() => {
     captureRefFromUrl();
     return tagWhatsAppLinksWithRef();

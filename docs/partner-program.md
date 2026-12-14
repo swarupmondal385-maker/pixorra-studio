@@ -18,30 +18,39 @@ Referrals `Registered / Called / Demo shown / Won / Client paid / Reward paid / 
 ## 2. Add the script
 
 In the sheet: Extensions > Apps Script, paste this, and set `SECRET` to any long random word.
+The script gives every new partner the next running number: P-RIYA-001, P-AMIT-002, and so on.
 
 ```js
 const SECRET = "change-me";
-const NOTIFY = "pixorrastudio@gmail.com";
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   if (d.secret !== SECRET) return out({ ok: false });
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (d.kind === "application") {
-    ss.getSheetByName("Partners").appendRow([
-      d.submittedAt, "", d.name, "'" + d.whatsapp, d.email, d.city, d.role, d.college,
-      (d.businessTypes || []).join(", "), d.social, d.video, "Applied",
-    ]);
-    MailApp.sendEmail(NOTIFY, "New Pixorra partner: " + d.name, JSON.stringify(d, null, 2));
-  } else if (d.kind === "referral") {
-    ss.getSheetByName("Referrals").appendRow([
-      d.submittedAt, d.partnerCode, d.businessName, d.ownerName, "'" + d.ownerPhone, d.city,
-      d.businessType, d.need, "Registered",
-    ]);
-    MailApp.sendEmail(NOTIFY, "New referral from " + d.partnerCode + ": " + d.businessName,
-      JSON.stringify(d, null, 2));
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    if (d.kind === "application") {
+      const sh = ss.getSheetByName("Partners");
+      const n = sh.getLastRow(); // row 1 is the header, so this is the next number
+      const code = "P-" + d.codeName + "-" + String(n).padStart(3, "0");
+      sh.appendRow([
+        d.submittedAt, code, d.name, "'" + d.whatsapp, d.email, d.city, d.role, d.college,
+        (d.businessTypes || []).join(", "), d.social, d.video, "Applied",
+      ]);
+      return out({ ok: true, code: code });
+    }
+    if (d.kind === "referral") {
+      ss.getSheetByName("Referrals").appendRow([
+        d.submittedAt, d.partnerCode, d.businessName, d.ownerName, "'" + d.ownerPhone, d.city,
+        d.businessType, d.need, "Registered",
+      ]);
+      return out({ ok: true });
+    }
+    return out({ ok: false });
+  } finally {
+    lock.releaseLock();
   }
-  return out({ ok: true });
 }
 
 function out(o) {
@@ -50,6 +59,9 @@ function out(o) {
 ```
 
 Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the web app URL.
+
+Until this is connected, the site still gives a code, but its number is the last 3 digits of the
+applicant's phone instead of the running number.
 
 ## 3. Connect it to the site
 
@@ -60,13 +72,18 @@ In Vercel > pixorra-studio > Settings > Environment Variables, add:
 
 Redeploy. Send a test application from /partner and check the row appears.
 
-## Approving a partner
+## How an application reaches you
 
-1. Call or WhatsApp them.
-2. Give them a code: `PX-` + first name + 2 digits, e.g. `PX-RIYA21`. Put it in the Code column.
-3. Send them their link: `https://pixorra.studio/?ref=PX-RIYA21`. Anyone who opens it and
-   then taps a WhatsApp button sends "(Ref: PX-RIYA21)" in their message.
-4. Before accepting a referral, search the calling lead sheets for the owner's phone number.
+1. The applicant fills the form and presses "Apply and get my code".
+2. The site asks the sheet for the next number, writes their row, and shows them their code
+   (for example P-RIYA-001) with their personal link `https://pixorra.studio/?ref=P-RIYA-001`.
+3. They press "Send my application on WhatsApp". WhatsApp opens to Pixorra's number with their
+   code and every detail typed in, and they press send.
+4. You approve them on WhatsApp and set their Status to Approved in the sheet.
+
+Anyone who opens a partner's link and then taps a WhatsApp button on the site sends
+"(Ref: P-RIYA-001)" in their message. Before accepting a referral, search the calling lead sheets
+for the owner's phone number.
 
 ## Rewards
 

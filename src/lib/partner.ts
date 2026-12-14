@@ -14,7 +14,7 @@ export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const REF_KEY = "pixorra-ref";
 const REF_DAYS = 90;
-const REF_PATTERN = /^PX-[A-Z0-9]{2,16}$/;
+const REF_PATTERN = /^P-[A-Z]{1,10}-\d{3,5}$/;
 
 export function normaliseRef(raw: string | null | undefined): string | null {
   if (!raw) return null;
@@ -22,7 +22,7 @@ export function normaliseRef(raw: string | null | undefined): string | null {
   return REF_PATTERN.test(code) ? code : null;
 }
 
-/** Save ?ref=PX-XXXX from the address bar for 90 days (first code wins). */
+/** Save ?ref=P-NAME-001 from the address bar for 90 days (first code wins). */
 export function captureRefFromUrl() {
   try {
     const code = normaliseRef(new URLSearchParams(window.location.search).get("ref"));
@@ -51,7 +51,7 @@ export function readRef(): string | null {
 }
 
 /**
- * When a visitor came through a partner link, add "(Ref: PX-XXXX)" to the text of any
+ * When a visitor came through a partner link, add "(Ref: P-NAME-001)" to the text of any
  * WhatsApp link they tap, so the studio sees who sent them. Returns a cleanup function.
  */
 export function tagWhatsAppLinksWithRef() {
@@ -78,3 +78,41 @@ export function tagWhatsAppLinksWithRef() {
 
 export const waLink = (text: string) =>
   `https://wa.me/${PARTNER_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+/** Name part of a partner code: first name, letters only, upper case, at most 10. */
+export function codeName(name: string) {
+  const first = (name.trim().split(/\s+/)[0] ?? "")
+    .normalize("NFKD")
+    .replace(/[^A-Za-z]/g, "")
+    .toUpperCase()
+    .slice(0, 10);
+  return first || "PARTNER";
+}
+
+/** P-RIYA-001. The running number comes from the Pixorra Partners sheet. */
+export const formatPartnerCode = (name: string, n: number) =>
+  `P-${codeName(name)}-${String(n).padStart(3, "0")}`;
+
+export const partnerLink = (code: string) => `https://pixorra.studio/?ref=${code}`;
+
+/** WhatsApp message from labelled lines, skipping empty values. *Bold* is WhatsApp markup. */
+export function waMessage(title: string, rows: [string, string | undefined][]) {
+  const lines = rows.filter(([, v]) => v && v.trim()).map(([k, v]) => `*${k}:* ${v!.trim()}`);
+  return [title, "", ...lines].join("\n");
+}
+
+const LAST_CODE_KEY = "pixorra-partner-code";
+export function rememberMyCode(code: string) {
+  try {
+    localStorage.setItem(LAST_CODE_KEY, code);
+  } catch {
+    /* ignore */
+  }
+}
+export function myCode(): string {
+  try {
+    return localStorage.getItem(LAST_CODE_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}

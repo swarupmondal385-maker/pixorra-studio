@@ -1,10 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { codeName } from "./partner";
 
 /**
- * Partner forms are forwarded to a Google Apps Script web app that writes them into the
- * "Pixorra Partners" Google Sheet (see docs/partner-program.md). Set PARTNER_SHEET_WEBHOOK_URL
- * in Vercel. Without it the form still succeeds and the visitor is offered WhatsApp.
+ * Partner forms go to a Google Apps Script web app on the "Pixorra Partners" sheet
+ * (see docs/partner-program.md). The script gives each new partner the next running
+ * number (P-RIYA-001, P-AMIT-002, ...) and writes the row. Set PARTNER_SHEET_WEBHOOK_URL
+ * and PARTNER_SHEET_SECRET in Vercel. Without them the form still works: the code gets a
+ * provisional number and the WhatsApp message carries everything.
  */
 
 const phone = z
@@ -35,7 +38,7 @@ export const referralSchema = z.object({
     .string()
     .trim()
     .toUpperCase()
-    .regex(/^PX-[A-Z0-9]{2,16}$/, "Partner codes look like PX-RIYA21"),
+    .regex(/^P-[A-Z]{1,10}-\d{3,5}$/, "Partner codes look like P-RIYA-001"),
   businessName: z.string().trim().min(2).max(120),
   ownerName: z.string().trim().min(2).max(80),
   ownerPhone: phone,
@@ -49,15 +52,23 @@ export const referralSchema = z.object({
 const formSchema = z.discriminatedUnion("kind", [partnerApplicationSchema, referralSchema]);
 export type PartnerFormInput = z.input<typeof formSchema>;
 
+type Result = { ok: true; saved: boolean; code?: string };
+
+/** Provisional number when the sheet isn't reachable: last 3 digits of the phone. */
+const provisionalCode = (name: string, phoneNo: string) =>
+  `P-${codeName(name)}-${phoneNo.replace(/\D/g, "").slice(-3)}`;
+
 export const submitPartnerForm = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => formSchema.parse(data))
-  .handler(async ({ data }) => {
+  .handler(async ({ data }): Promise<Result> => {
     const url = process.env.PARTNER_SHEET_WEBHOOK_URL;
     const { website: _honeypot, ...row } = data;
-    const payload = { ...row, submittedAt: new Date().toISOString() };
+    const payload = { ...row, codeName: data.kind === "application" ? codeName(data.name) : "", submittedAt: new Date().toISOString() };
+    const fallback = data.kind === "application" ? provisionalCode(data.name, data.whatsapp) : undefined;
+
     if (!url) {
       console.log("[partner-form] no sheet webhook set", payload.kind);
-      return { ok: true as const, saved: false };
+      return { ok: true, saved: false, code: fallback };
     }
     try {
       const res = await fetch(url, {
@@ -66,9 +77,11 @@ export const submitPartnerForm = createServerFn({ method: "POST" })
         body: JSON.stringify({ ...payload, secret: process.env.PARTNER_SHEET_SECRET ?? "" }),
         redirect: "follow",
       });
-      return { ok: true as const, saved: res.ok };
+      const out = (await res.json().catch(() => ({}))) as { ok?: boolean; code?: string };
+      const code = typeof out.code === "string" && /^P-[A-Z]{1,10}-\d{3,5}$/.test(out.code) ? out.code : fallback;
+      return { ok: true, saved: !!out.ok, code };
     } catch (err) {
       console.error("[partner-form] sheet webhook failed", err);
-      return { ok: true as const, saved: false };
+      return { ok: true, saved: false, code: fallback };
     }
   });
