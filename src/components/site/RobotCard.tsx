@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SplineScene } from "@/components/ui/splite";
+import { SplineScene, canUseWebGL } from "@/components/ui/splite";
 
 const SCENE = "https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode";
 
@@ -15,6 +15,7 @@ export function RobotCard({ className = "" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [show, setShow] = useState(false);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [touch, setTouch] = useState(false);
   const [dot, setDot] = useState({ x: 0.5, y: 0.35 });
   const [dragging, setDragging] = useState(false);
@@ -36,7 +37,8 @@ export function RobotCard({ className = "" }: { className?: string }) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          setShow(true);
+          if (canUseWebGL()) setShow(true);
+          else setFailed(true);
           io.disconnect();
         }
       },
@@ -117,17 +119,27 @@ export function RobotCard({ className = "" }: { className?: string }) {
               if (window.matchMedia("(hover: none)").matches) app.setGlobalEvents(false);
               setReady(true);
             }}
+            onError={() => setFailed(true)}
           />
         )}
       </div>
-      {!ready && (
+      {/* No 3D on this device (or it failed): show Pixor instead of an empty card */}
+      {failed && (
+        <img
+          src="/mascot/pixor-wave-white.webp"
+          alt="Pixor, the Pixorra mascot, waving"
+          loading="lazy"
+          className="absolute inset-x-0 bottom-0 mx-auto h-[85%] w-auto object-contain"
+        />
+      )}
+      {!ready && !failed && (
         <div className="absolute inset-0 grid place-items-center">
           <span className="h-8 w-8 animate-spin rounded-full border-2 border-ink/15 border-t-ink/60" />
         </div>
       )}
 
       {/* Phones: the finger-controlled dot */}
-      {touch && ready && (
+      {touch && ready && !failed && (
         <button
           type="button"
           aria-label="Drag me and the robot will follow"
@@ -158,7 +170,7 @@ export function RobotCard({ className = "" }: { className?: string }) {
       )}
 
       <span className="pointer-events-none absolute left-4 top-4 rounded-full border border-ink/10 bg-white/80 px-2.5 py-1 text-[11px] font-bold text-ink/60 backdrop-blur">
-        {touch ? "Drag the dot, I’ll follow 👆" : "Move your cursor, say hi 👋"}
+        {failed ? "Say hi to Pixor 👋" : touch ? "Drag the dot, I’ll follow 👆" : "Move your cursor, say hi 👋"}
       </span>
     </div>
   );
