@@ -1,20 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Draggable } from "./Draggable";
+import { RealCassette, RealPhone, RealTv } from "./RealItems";
 
 // "The dream": a notes window over a rainbow trail of folders.
-// Folder, envelope and computer images: Microsoft Fluent Emoji 3D (MIT). Cat and alien: Fluent Emoji Animated (MIT).
+// Folders are drawn in code; the objects are real photos (see ASSETS.md).
 
 type Seg = { t: string; hl?: boolean };
 const NOTE: Seg[][] = [
-  [{ t: "we all have the same tools now. the same ai, the same website builders, the same apps." }],
-  [{ t: "yet most local businesses in india still don't show up when someone nearby searches for them." }],
-  [{ t: "we don't think it's a tools problem. it's a care problem." }],
-  [
-    { t: "so we take the same tech everyone else has and " },
-    { t: "turn it into websites, whatsapp replies and google listings that bring real customers through the door.", hl: true },
-  ],
-  [{ t: "we want every good local business to be impossible to miss." }],
-  [{ t: "we're just getting started. book a free demo and tell us what you think." }],
+  [{ t: "the internet has one rule: if they can't find you, you don't exist." }],
+  [{ t: "your shop is great. google just hasn't met it yet." }],
+  [{ t: "your competitor isn't better than you. just easier to find." }],
+  [{ t: "we fix that. ", hl: false }, { t: "website, whatsapp ai, google maps. one team.", hl: true }],
+  [{ t: "free demo in 48 hours. pay only if you love it." }],
+  [{ t: "or skip it. your competitor says thanks." }],
 ];
 const TOTAL = NOTE.flat().reduce((n, s) => n + s.t.length, 0);
 
@@ -38,28 +35,38 @@ const WIDE: [number, number][] = [[-2, 30], [11, 80], [24, 22], [50, 10], [76, 2
 const NARROW: [number, number][] = [[-4, 15], [20, 4], [50, 2], [80, 4], [104, 15]];
 const NARROW_LOW: [number, number][] = [[-4, 86], [20, 97], [50, 99], [80, 97], [104, 86]];
 
+/** A Mac-style folder icon in any colour. */
+function FolderIcon({ hue }: { hue: number }) {
+  return (
+    <svg viewBox="0 0 64 52" className="h-auto w-full drop-shadow-[0_3px_3px_rgba(17,17,17,0.18)]">
+      <path d="M4 9a4 4 0 0 1 4-4h14.5l5 5H56a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill={`hsl(${hue} 78% 46%)`} />
+      <path d="M4 17a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill={`hsl(${hue} 88% 62%)`} />
+      <path d="M4 17a4 4 0 0 1 4-4h48a4 4 0 0 1 4 4v3H4z" fill="#fff" opacity="0.28" />
+    </svg>
+  );
+}
+
 function Folders({ ctrl, count, size, on, className = "" }: { ctrl: [number, number][]; count: number; size: string; on: boolean; className?: string }) {
   const pts = useMemo(() => trail(ctrl, count), [ctrl, count]);
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>
       {pts.map(([x, y], i) => {
         const edge = Math.min(i, count - 1 - i);
-        const fade = edge < 10 ? 0.2 + (edge / 10) * 0.8 : 1;
+        const fade = edge < 8 ? 0.25 + (edge / 8) * 0.75 : 1;
         return (
-          <img
+          <div
             key={i}
-            src="/retro/file-folder.webp"
-            alt=""
-            draggable={false}
             className={`dream-folder absolute ${size} ${on ? "is-on" : ""}`}
             style={{
               left: `${x}%`,
               top: `${y}%`,
-              filter: `hue-rotate(${-50 + (i / (count - 1)) * 330}deg) saturate(1.25)`,
+              zIndex: i,
               ["--o" as string]: fade,
-              animationDelay: `${i * 28}ms`,
+              animationDelay: `${i * 22}ms, ${1400 + i * 45}ms`,
             }}
-          />
+          >
+            <FolderIcon hue={(350 - (i / (count - 1)) * 300 + 360) % 360} />
+          </div>
         );
       })}
     </div>
@@ -111,18 +118,9 @@ export function DreamNotes() {
         </span>
 
         <div className="relative mt-6 w-full">
-          <Draggable className="absolute -left-5 -top-[4.6rem] z-20 md:-left-16 md:-top-8" style={{ ["--r" as string]: "-8deg" }}>
-            <img src="/retro/cat-anim.webp" alt="" draggable={false} loading="lazy" className="w-16 md:w-20" />
-          </Draggable>
-          <Draggable className="absolute -right-4 -top-9 z-20 md:-right-20 md:top-16">
-            <img src="/retro/incoming-envelope.webp" alt="" draggable={false} loading="lazy" className="retro-bob w-14 md:w-16" />
-          </Draggable>
-          <Draggable className="absolute -bottom-10 -left-5 z-20 md:-bottom-6 md:-left-24">
-            <img src="/retro/alien-monster-anim.webp" alt="" draggable={false} loading="lazy" className="w-12 md:w-14" />
-          </Draggable>
-          <Draggable className="absolute -bottom-12 -right-3 z-20 md:-bottom-4 md:-right-28">
-            <img src="/retro/desktop-computer.webp" alt="" draggable={false} loading="lazy" className="retro-bob w-14 md:w-16" />
-          </Draggable>
+          <RealCassette className="absolute -left-6 -top-[4.2rem] z-20 md:-left-24 md:-top-6" style={{ ["--r" as string]: "-10deg" }} size="w-16 md:w-20" />
+          <RealPhone className="absolute -right-3 -top-[5.5rem] z-20 md:-right-20 md:top-14" style={{ ["--r" as string]: "8deg" }} size="w-7 md:w-10" label={false} />
+          <RealTv className="absolute -bottom-14 -left-4 z-20 md:-bottom-6 md:-left-32" style={{ ["--r" as string]: "-4deg" }} size="w-20 md:w-28" />
 
           <article className="overflow-hidden rounded-xl border border-ink/25 bg-white shadow-[0_18px_40px_-12px_rgba(17,17,17,0.25)]">
             <div className="relative flex h-8 items-center border-b border-ink/10 bg-[linear-gradient(#f6efc6,#ece2ae)] px-3">

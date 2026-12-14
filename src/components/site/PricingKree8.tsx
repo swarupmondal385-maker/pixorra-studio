@@ -1,5 +1,5 @@
 import { Draggable } from "./Draggable";
-import { Meadow, SkyVideo } from "./SkyScene";
+import { GrassHill, SkyVideo } from "./SkyScene";
 import { useState } from "react";
 import { Check, Clock, Crown, Gift, MessageCircle, Minus, Plus, ShieldCheck } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
@@ -486,7 +486,7 @@ export function PricingKree8() {
         </div>
       </div>
 
-      <Meadow />
+      <GrassHill />
       </div>
 
       <div className="reveal mx-auto mt-10 max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:mt-14 md:text-2xl">

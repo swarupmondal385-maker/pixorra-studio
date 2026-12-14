@@ -3,7 +3,7 @@ import { ArrowRight, Maximize2, Pause, Play, Volume2, VolumeX } from "lucide-rea
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { OSWindow } from "@/components/site/OSWindow";
 import { Draggable } from "@/components/site/Draggable";
-import { RetroPhone, RetroRadio, RetroThing, RetroTv } from "@/components/site/RetroItems";
+import { RealCassette, RealComputer, RealPhone, RealRadio, RealTv } from "@/components/site/RealItems";
 
 /** kree8-style hero: one confident hook, two CTAs, a big video right under it. */
 export function HeroKree8() {
@@ -292,16 +292,12 @@ function Desktop() {
         psst… drag us around ↓
       </span>
 
-      {/* retro desk objects */}
-      <RetroPhone className="os-pop absolute left-[13%] top-[22%]" style={fl(-8, 0, 0, 0.5)} size="w-12 xl:w-14" />
-      <RetroThing src="/retro/cat-anim.webp" className="os-pop absolute left-[2.5%] top-[27%]" style={fl(0, 0, 0, 0.6)} size="w-16 xl:w-20" float={false} />
-      <RetroThing src="/retro/floppy-disk.webp" className="os-pop absolute left-[14%] top-[36%] hidden xl:block" style={fl(10, 0, 0, 0.7)} size="w-11" />
-
-      <RetroThing src="/retro/desktop-computer.webp" className="os-pop absolute left-[25%] top-[4.5%] hidden xl:block" style={fl(-4, 0, 0, 0.85)} size="w-14" />
-      <RetroThing src="/retro/rocket-anim.webp" className="os-pop absolute right-[25%] top-[4%] hidden xl:block" style={fl(0, 0, 0, 0.95)} size="w-14" float={false} />
-      <RetroTv className="os-pop absolute right-[14%] top-[21%]" style={fl(6, 0, 0, 0.55)} size="w-14 xl:w-16" />
-      <RetroThing src="/retro/alien-monster-anim.webp" className="os-pop absolute right-[3%] top-[27%]" style={fl(0, 0, 0, 0.65)} size="w-14 xl:w-16" float={false} />
-      <RetroRadio className="os-pop absolute right-[13%] top-[35%]" style={fl(-5, 0, 0, 0.75)} size="w-14 xl:w-16" />
+      {/* real retro desk objects: each one works */}
+      <RealComputer className="os-pop absolute left-[1.5%] top-[24%] hidden xl:block" style={fl(-3, 0, 0, 0.6)} size="w-28 2xl:w-32" />
+      <RealPhone className="os-pop absolute left-[14%] top-[19%]" style={fl(-8, 0, 0, 0.5)} size="w-9 xl:w-11" />
+      <RealCassette className="os-pop absolute left-[12.5%] top-[38%] hidden xl:block" style={fl(8, 0, 0, 0.7)} size="w-20" />
+      <RealTv className="os-pop absolute right-[13%] top-[18%]" style={fl(5, 0, 0, 0.55)} size="w-24 xl:w-28" />
+      <RealRadio className="os-pop absolute right-[2%] top-[30%]" style={fl(-4, 0, 0, 0.75)} size="w-24 xl:w-28" />
     </div>
   );
 }
@@ -310,8 +306,8 @@ function Desktop() {
 function DesktopMobile() {
   return (
     <div className="relative z-20 mx-auto flex h-24 max-w-sm items-center justify-between px-5 pt-3 lg:hidden">
-      <RetroPhone style={fl(-8, 0, 0, 0.1)} className="os-pop" size="w-10" label={false} />
-      <RetroThing src="/retro/cat-anim.webp" style={fl(0, 0, 0, 0.2)} className="os-pop" size="w-14" float={false} />
+      <RealPhone style={fl(-8, 0, 0, 0.1)} className="os-pop" size="w-7" label={false} />
+      <RealCassette style={fl(8, 0, 0, 0.2)} className="os-pop" size="w-14" />
       <Draggable style={fl(-4, 0, 0, 0.3)} className="os-pop">
         <div className="w-20">
           <OSWindow title="pixor.png">
@@ -321,8 +317,8 @@ function DesktopMobile() {
           </OSWindow>
         </div>
       </Draggable>
-      <RetroTv style={fl(6, 0, 0, 0.4)} className="os-pop" size="w-12" />
-      <RetroRadio style={fl(-4, 0, 0, 0.5)} className="os-pop" size="w-12" />
+      <RealTv style={fl(5, 0, 0, 0.4)} className="os-pop" size="w-20" />
+      <RealRadio style={fl(-4, 0, 0, 0.5)} className="os-pop" size="w-[4.5rem]" label={false} />
     </div>
   );
 }

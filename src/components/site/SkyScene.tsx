@@ -14,6 +14,23 @@ function rng(seed: number) {
  * The build copies the clip into /sky; if that copy is missing the browser falls back to Mixkit's own file.
  * It loads only when pricing is near the screen, and phones get the smaller file.
  */
+const SKY_SPEED = 0.35;
+
+/** Real grass hill along the bottom of the sky (Unsplash Licence photo, sky cut away). */
+export function GrassHill({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src="/real/grass-hill.webp"
+      alt=""
+      aria-hidden
+      draggable={false}
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full object-cover object-top md:h-36 ${className}`}
+    />
+  );
+}
+
 export function SkyVideo() {
   const ref = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<{ local: string; remote: string } | null>(null);
@@ -37,21 +54,32 @@ export function SkyVideo() {
     const v = ref.current;
     if (!v || !src) return;
     v.load();
+    v.playbackRate = SKY_SPEED;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => undefined);
   }, [src]);
   return (
-    <video
-      ref={ref}
-      className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden
-    >
-      {src && <source src={src.local} type="video/mp4" />}
-      {src && <source src={src.remote} type="video/mp4" />}
-    </video>
+    <>
+      <video
+        ref={ref}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover [filter:saturate(0.82)_brightness(1.1)_contrast(0.92)]"
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden
+        // The time-lapse is fast; slow it right down so the clouds drift.
+        onLoadedMetadata={(e) => (e.currentTarget.playbackRate = SKY_SPEED)}
+        onPlay={(e) => (e.currentTarget.playbackRate = SKY_SPEED)}
+      >
+        {src && <source src={src.local} type="video/mp4" />}
+        {src && <source src={src.remote} type="video/mp4" />}
+      </video>
+      {/* soft white-blue haze over the footage */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.38)_0%,rgba(214,234,255,0.18)_35%,rgba(150,200,255,0.12)_70%,rgba(255,255,255,0.2)_100%)]"
+      />
+    </>
   );
 }
 
