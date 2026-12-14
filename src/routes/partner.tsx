@@ -28,16 +28,13 @@ import {
   PARTNER_REWARDS,
   inr,
   myCode,
+  partnerCodeFor,
   partnerLink,
   rememberMyCode,
   waLink,
   waMessage,
 } from "@/lib/partner";
-import {
-  partnerApplicationSchema,
-  referralSchema,
-  submitPartnerForm,
-} from "@/lib/partner-server";
+import { partnerApplicationSchema, referralSchema } from "@/lib/partner-forms";
 
 const TITLE = `Pixorra Partner Program | Earn up to ${inr(MAX_REWARD)} per client`;
 const DESC =
@@ -354,7 +351,7 @@ function Earn() {
 
 function Kit() {
   const items = [
-    [BadgeCheck, "Your partner code and link", "Like P-RIYA-001, made the moment you apply. Anyone who opens your link is tagged to you."],
+    [BadgeCheck, "Your partner code and link", "Like P-RIYA-210: your name and the last 3 digits of your number, made the moment you apply. Anyone who opens your link is tagged to you."],
     [MessageCircle, "Ready WhatsApp messages", "In Hinglish and English. Copy, paste, send."],
     [Video, "The Pixorra promo video", "A 1:45 film that explains what we do better than any pitch."],
   ] as const;
@@ -731,16 +728,10 @@ function ApplyForm() {
       return;
     }
     setErrors({});
-    setStatus("sending");
-    try {
-      const res = await submitPartnerForm({ data });
-      if (!res.code) throw new Error("no code");
-      setCode(res.code);
-      rememberMyCode(res.code);
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
+    const c = partnerCodeFor(f.name, f.whatsapp);
+    setCode(c);
+    rememberMyCode(c);
+    setStatus("done");
   }
 
   if (status === "done" && code) {
@@ -881,12 +872,6 @@ function ReferForm() {
       return;
     }
     setErrors({});
-    setStatus("sending");
-    try {
-      await submitPartnerForm({ data });
-    } catch {
-      /* WhatsApp carries the referral even if the sheet save fails */
-    }
     setStatus("done");
   }
 
@@ -914,7 +899,7 @@ function ReferForm() {
         <a href="#apply" className="font-bold text-ink underline underline-offset-2">Apply first</a>, it takes 2 minutes.
       </p>
       <Field label="Your partner code" name="r-code" error={err("partnerCode")}>
-        <input id="r-code" className={`${inputCls} uppercase`} value={f.partnerCode} onChange={(e) => set("partnerCode", e.target.value)} placeholder="P-RIYA-001" aria-invalid={!!err("partnerCode")} />
+        <input id="r-code" className={`${inputCls} uppercase`} value={f.partnerCode} onChange={(e) => set("partnerCode", e.target.value)} placeholder="P-RIYA-210" aria-invalid={!!err("partnerCode")} />
       </Field>
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Business name" name="r-biz" error={err("businessName")}>

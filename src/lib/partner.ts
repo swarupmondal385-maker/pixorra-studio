@@ -89,9 +89,14 @@ export function codeName(name: string) {
   return first || "PARTNER";
 }
 
-/** P-RIYA-001. The running number comes from the Pixorra Partners sheet. */
+/** P-RIYA-001 style, with a running number (kept for a future database). */
 export const formatPartnerCode = (name: string, n: number) =>
   `P-${codeName(name)}-${String(n).padStart(3, "0")}`;
+
+/** The partner's code: P + first name + last 3 digits of their WhatsApp number, e.g. P-RIYA-210.
+ *  Made in the browser the moment they apply, so it needs no database or sheet. */
+export const partnerCodeFor = (name: string, phone: string) =>
+  `P-${codeName(name)}-${phone.replace(/\D/g, "").slice(-3).padStart(3, "0")}`;
 
 export const partnerLink = (code: string) => `https://pixorra.studio/?ref=${code}`;
 
