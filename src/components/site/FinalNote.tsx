@@ -80,15 +80,15 @@ export function FinalNote() {
           </p>
 
           {/* Sign-off from the two people who run Pixorra */}
-          <div className="mt-12 grid max-w-2xl grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-8">
+          <div className="mt-8 grid max-w-2xl grid-cols-2 gap-4 sm:mt-12 sm:gap-8">
             {TEAM.map((p, i) => (
               <figure key={p.name} className="min-w-0">
                 <Signature
                   name={p.name}
                   delay={i * 1.2}
-                  className="-ml-2 w-[230px] sm:w-[260px]"
+                  className="-ml-1 w-[140px] sm:-ml-2 sm:w-[260px]"
                 />
-                <figcaption className="mt-1 flex items-center gap-3.5">
+                <figcaption className="mt-1 flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3.5">
                   <span className="relative shrink-0">
                     <img
                       src={p.photo}
@@ -96,7 +96,7 @@ export function FinalNote() {
                       loading="lazy"
                       width={64}
                       height={64}
-                      className="h-16 w-16 rounded-full object-cover shadow-[0_10px_30px_-10px_rgba(17,17,17,0.45)] ring-4 ring-white"
+                      className="h-12 w-12 rounded-full object-cover sm:h-16 sm:w-16 shadow-[0_10px_30px_-10px_rgba(17,17,17,0.45)] ring-4 ring-white"
                     />
                     <span
                       aria-hidden
