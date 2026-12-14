@@ -1,7 +1,6 @@
 import { ArrowRight, Play } from "lucide-react";
 import { calBookingUrl, calDataAttributes } from "@/lib/cal";
 import { MarkerHighlight } from "./MarkerHighlight";
-import { RobotCard } from "./RobotCard";
 import { Signature } from "./Signature";
 
 /** kree8-style final note with founder sign-off. */
@@ -19,7 +18,7 @@ export function FinalNote() {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
 
-      <div className="relative mx-auto mt-10 grid max-w-6xl gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14">
+      <div className="relative mx-auto mt-10 max-w-4xl px-5 md:px-8">
         <div className="reveal relative max-w-2xl text-xl leading-relaxed text-ink/80 md:text-2xl md:leading-relaxed">
           <p>Thanks for reading this far. One last thing...</p>
           <p className="mt-6">
@@ -85,10 +84,6 @@ export function FinalNote() {
               <Play className="h-4 w-4 text-pixel-pink" fill="currentColor" /> See our work
             </a>
           </div>
-        </div>
-
-        <div className="reveal lg:self-end">
-          <RobotCard className="h-[380px] sm:h-[460px] lg:h-[560px]" />
         </div>
       </div>
     </section>
