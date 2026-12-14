@@ -111,7 +111,7 @@ export function DreamNotes() {
         </span>
 
         <div className="relative mt-6 w-full">
-          <Draggable className="absolute -left-6 -top-10 z-20 md:-left-16 md:-top-8" style={{ ["--r" as string]: "-8deg" }}>
+          <Draggable className="absolute -left-5 -top-[4.6rem] z-20 md:-left-16 md:-top-8" style={{ ["--r" as string]: "-8deg" }}>
             <img src="/retro/cat-anim.webp" alt="" draggable={false} loading="lazy" className="w-16 md:w-20" />
           </Draggable>
           <Draggable className="absolute -right-4 -top-9 z-20 md:-right-20 md:top-16">
