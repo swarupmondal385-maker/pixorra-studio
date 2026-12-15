@@ -293,12 +293,17 @@ function PlaygroundPage() {
 
             {!biz ? (
               <Win title="start.exe" bar="bg-[#ffe3f0]" className="mt-8">
-                <Setup onGo={setBiz} />
+                <Setup
+                  onGo={(b) => {
+                    setBiz(b);
+                    requestAnimationFrame(() => document.getElementById("hud")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+                  }}
+                />
               </Win>
             ) : (
               <>
                 {/* Score HUD */}
-                <div className="mt-8 grid gap-3 md:grid-cols-[1.15fr_1fr]">
+                <div id="hud" className="mt-8 grid scroll-mt-24 gap-3 md:grid-cols-[1.15fr_1fr]">
                   <div className="relative overflow-hidden rounded-[1.5rem] border-2 border-ink bg-ink p-5 text-white shadow-pixel">
                     <div aria-hidden className="pg-scan pointer-events-none absolute inset-0" />
                     <div className="relative flex items-center justify-between gap-2">

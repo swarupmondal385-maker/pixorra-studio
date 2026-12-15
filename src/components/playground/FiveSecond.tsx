@@ -3,7 +3,7 @@ import { Eye } from "lucide-react";
 import { BIZ, ChoiceButtons, Verdict, type Biz, type GameResult } from "./shared";
 
 const PHONE = "90000 12345";
-const PHONE_OPTS = ["90000 12345", "98300 54321", "90000 54321", "I didn't see one"];
+const PHONE_OPTS = ["98300 54321", "90000 54321", "90000 12345", "I didn't see one"];
 const BOOK_OPTS = ["Top right", "Middle of the page", "There wasn't one", "No idea"];
 type Phase = "intro" | "messy" | "q1" | "clean" | "q2" | "own" | "result";
 
@@ -66,8 +66,8 @@ function Countdown({ onEnd }: { onEnd: () => void }) {
     return () => clearTimeout(t);
   }, [n]);
   return (
-    <span key={n} className="pg-bump grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-ink font-display text-lg font-bold text-white">
-      {n}
+    <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-ink font-display text-lg font-bold text-white">
+      <span key={n} className="pg-bump">{n}</span>
     </span>
   );
 }
@@ -84,7 +84,7 @@ export function FiveSecond({ biz, onDone }: { biz: Biz; onDone: (r: GameResult) 
   const quiz = (which: "messy" | "clean", got: number[], set: (v: number[]) => void, next: Phase) => {
     const step = got.length;
     const isPhone = step === 0;
-    const correct = isPhone ? 0 : which === "messy" ? 2 : 0;
+    const correct = isPhone ? 2 : which === "messy" ? 2 : 0;
     return (
       <div key={`${which}${step}`} className="step-swap">
         <p className="font-mono text-xs font-semibold text-ink/45">
