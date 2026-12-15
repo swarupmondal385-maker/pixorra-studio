@@ -21,18 +21,18 @@ export function PlayAndCares() {
                 <div aria-hidden className="pg-scan pointer-events-none absolute inset-0" />
                 <div className="relative flex items-center justify-between">
                   <span className="rounded-full bg-[#ff2d55] px-2.5 py-0.5 font-pixel text-[8px]">INSERT COIN</span>
-                  <span className="font-mono text-xs text-white/50">5 games · 2 min</span>
+                  <span className="font-mono text-xs text-white/50">4 games · 3 min</span>
                 </div>
                 <div className="relative mt-5 flex items-end gap-3">
                   <span className="playduo-count font-display text-6xl font-bold leading-none text-[#ffcc00]">???</span>
                   <span className="pb-1 font-mono text-sm text-white/50">/ 1000</span>
                 </div>
-                <p className="relative mt-2 font-display text-xl font-bold">What's your business score?</p>
+                <p className="relative mt-2 font-display text-xl font-bold">Is your business leaking money?</p>
                 <p className="relative mt-1 text-sm text-white/65">
-                  Reply race, customer catch, missed-money maths. Earn badges, get a report card.
+                  Survive a WhatsApp rush, beat the shop next door on Maps, pass the 5-second website test. Get your score out of 1000.
                 </p>
                 <div className="relative mt-5 flex gap-2 text-xl">
-                  {["📈", "⚡", "🧮", "🧲", "🎭"].map((e, i) => (
+                  {["💬", "📍", "🛒", "👀"].map((e, i) => (
                     <span key={e} className="playduo-badge grid h-10 w-10 place-items-center rounded-xl border-2 border-white/80 bg-white/10" style={{ animationDelay: `${i * 0.25}s` }}>
                       {e}
                     </span>

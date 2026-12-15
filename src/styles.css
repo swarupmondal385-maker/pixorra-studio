@@ -1463,3 +1463,14 @@ svg:not(.pixor-run) .pixor-frame-b { display: none; }
 .playduo-heart { animation: playduo-heart 1.4s ease-in-out infinite; }
 @keyframes playduo-heart { 0%,100% { transform: translateX(-50%) scale(1); } 15% { transform: translateX(-50%) scale(1.15); } 30% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.1); } }
 @media (prefers-reduced-motion: reduce) { .playduo-count, .playduo-badge, .playduo-heart { animation: none; } }
+
+/* playground v2 */
+.rush-in { animation: rush-in .35s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes rush-in { 0% { opacity: 0; transform: translateY(16px) scale(.92); } 100% { opacity: 1; transform: none; } }
+.rush-gone { animation: rush-shake .4s ease both; }
+@keyframes rush-shake { 0%,100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.maps-bob { animation: maps-bob 1.6s ease-in-out infinite; }
+@keyframes maps-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.messy-marquee { animation: messy-marquee 6s linear infinite; }
+@keyframes messy-marquee { 0% { transform: translateX(30%); } 100% { transform: translateX(-60%); } }
+@media (prefers-reduced-motion: reduce) { .rush-in, .rush-gone, .maps-bob, .messy-marquee { animation: none; } }
