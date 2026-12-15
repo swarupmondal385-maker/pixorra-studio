@@ -286,7 +286,7 @@ function Desktop() {
       <span className="os-pop absolute right-[24%] top-[18%] hidden font-mono text-lg text-ink/70 2xl:block" style={fl(5, 0, 0, 1)}>
         ₹ ᕕ( ᐛ )ᕗ ₹
       </span>
-      <Draggable className="os-pop absolute right-[7%] top-[74%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
+      <Draggable className="os-pop absolute right-[4%] top-[89%] hidden xl:block" style={fl(4, 0, 0, 0.85)}>
         <MapsChip />
       </Draggable>
       <span className="os-pop absolute left-[3%] top-[41%] hidden -rotate-6 font-hand text-xl text-ink/60 xl:block" style={fl(-6, 0, 0, 1.2)}>
