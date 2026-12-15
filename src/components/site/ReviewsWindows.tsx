@@ -126,7 +126,7 @@ export function ReviewsWindows() {
           <span className="h-px flex-1 bg-ink/10" />
         </div>
         <h2 className="mt-5 font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
-          Good people. <span className="text-ink/35">Great work.</span>
+          Don’t take our word for it. <span className="text-ink/35">Take theirs.</span>
         </h2>
       </div>
 

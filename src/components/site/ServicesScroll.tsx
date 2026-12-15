@@ -16,42 +16,42 @@ const SERVICES: Svc[] = [
   {
     icon: Globe,
     title: "Smart Business Websites",
-    line: "Built to turn visitors into booked leads, not just look good.",
+    line: "A website that books customers. Not one that just sits there looking pretty.",
     points: ["Custom design", "Loads fast on every phone", "WhatsApp + call buttons"],
     tint: "bg-pixel-pink/25",
   },
   {
     icon: MessageCircle,
     title: "AI Chatbot & WhatsApp",
-    line: "Your business replies, follows up and books clients, even at 2 AM.",
+    line: "Replies in seconds, follows up and books the slot. Even at 2 AM. Even on Diwali.",
     points: ["24/7 instant replies", "Auto follow-ups", "Appointment booking"],
     tint: "bg-[#d2f7c6]",
   },
   {
     icon: Filter,
     title: "Funnels & CRM",
-    line: "A clear path from stranger to paying customer. Every lead saved.",
+    line: "From stranger to paying customer, with every lead saved. No more “who was that guy?”",
     points: ["Landing page + offer", "Lead pipeline", "Nothing slips through"],
     tint: "bg-pixel-yellow/40",
   },
   {
     icon: MapPin,
     title: "Local SEO & Google",
-    line: "Show up when people near you search for what you sell.",
+    line: "Someone nearby searches for what you sell. You show up. Your rival doesn’t.",
     points: ["Google Business Profile", "Maps visibility", "Search-ready website"],
     tint: "bg-pixel-cyan/25",
   },
   {
     icon: Star,
     title: "Social Media & Reputation",
-    line: "Reels, posts and reviews that make you impossible to ignore.",
+    line: "Reels, posts and reviews that make scrolling thumbs stop.",
     points: ["UGC videos & reels", "Review collection", "Consistent posting"],
     tint: "bg-pixel-orange/25",
   },
   {
     icon: Bot,
     title: "Full AI Growth System",
-    line: "Capture, nurture, close and retain, all running on autopilot.",
+    line: "Catch, follow up, close and bring them back. On autopilot, while you run the shop.",
     points: ["Everything connected", "Monthly report", "One team, one number"],
     tint: "bg-pixel-purple/20",
   },
@@ -152,7 +152,7 @@ export function ServicesScroll() {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
       <h2 className="mt-6 max-w-2xl font-display text-[2rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
-        Everything you need to get found. <span className="text-ink/35">Nothing you don’t.</span>
+        Six things that make your phone ring. <span className="text-ink/35">Zero things that don’t.</span>
       </h2>
     </div>
   );
@@ -174,7 +174,7 @@ export function ServicesScroll() {
             ))}
             <div className="flex w-[20rem] shrink-0 flex-col justify-center pl-4">
               <p className="font-display text-3xl font-bold leading-tight text-ink">
-                All six, built and connected by one team.
+                All six. One team. One number to call.
               </p>
               <a
                 href="#pricing"

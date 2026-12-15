@@ -341,15 +341,15 @@ function ScorecardPage() {
 
           {/* Headline */}
           <h1 className="mt-6 text-center font-display font-bold text-5xl md:text-7xl tracking-tight text-balance text-glow-pink">
-            Discover Your Business{" "}
+            Find Your Business{" "}
             <span className="bg-gradient-to-r from-pink-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">
               Growth Score
             </span>
           </h1>
 
           <p className="mt-5 max-w-2xl mx-auto text-center text-white/70 text-lg md:text-xl">
-            Step through the portal. 12 questions, 2 minutes — and you'll see exactly where the
-            hidden revenue is hiding. ✨
+            Step through the portal. 12 questions, 2 minutes, and you'll see exactly where
+            customers are slipping away. ✨
           </p>
 
           {/* Scoreboard PORTAL card */}

@@ -15,31 +15,31 @@ const STEPS: Step[] = [
     icon: PhoneCall,
     when: "Day 0",
     title: "A free 15-minute call",
-    text: "Tell us about your business. We map what will bring you customers.",
+    text: "Tell us about your business. We map what will bring you customers. Chai optional.",
   },
   {
     icon: MonitorSmartphone,
     when: "48 hours",
     title: "Your free demo website",
-    text: "You see your new website before paying a single rupee.",
+    text: "You see your new website before paying a single rupee. Yes, really.",
   },
   {
     icon: BadgeCheck,
     when: "Day 2",
     title: "Approve & pay 20%",
-    text: "Love it? Pay a 20% advance and we start building.",
+    text: "Love it? Pay a 20% advance and we start building. Not feeling it? No payment.",
   },
   {
     icon: Hammer,
     when: "Day 3–9",
     title: "We build everything",
-    text: "Website, WhatsApp AI, CRM and Google, all connected and tested.",
+    text: "Website, WhatsApp AI, CRM and Google, all wired up and tested. You keep running the business.",
   },
   {
     icon: Rocket,
     when: "Day 10",
     title: "You go live",
-    text: "Pay the remaining 80% on delivery. Your phone starts ringing.",
+    text: "Pay the remaining 80% on delivery. Then the phone starts ringing. 📞",
   },
 ];
 

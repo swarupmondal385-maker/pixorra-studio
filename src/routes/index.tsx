@@ -23,39 +23,39 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Pixorra — The Complete Growth System for Indian Businesses" },
+      { title: "Pixorra Studio | Websites, WhatsApp AI & Google Maps for local businesses" },
       {
         name: "description",
         content:
-          "AI automation, high-converting websites, funnels, WhatsApp systems & local SEO — all built to turn strangers into paying clients. Delivered in 7–10 days.",
+          "Websites that book customers, WhatsApp AI that replies in seconds and Google Maps setup for cafés, clinics, gyms, salons and shops. Built in Kolkata. Free demo in 48 hours, live in 7–10 days.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://pixorrastudio.com" },
+      { property: "og:url", content: "https://www.pixorra.studio" },
       {
         property: "og:title",
-        content: "Pixorra — The Complete Growth System for Indian Businesses",
+        content: "Pixorra Studio | Websites, WhatsApp AI & Google Maps for local businesses",
       },
       {
         property: "og:description",
         content:
-          "AI automation, high-converting websites, funnels, WhatsApp systems & local SEO — all built to turn strangers into paying clients. Delivered in 7–10 days.",
+          "Websites that book customers, WhatsApp AI that replies in seconds and Google Maps setup for cafés, clinics, gyms, salons and shops. Built in Kolkata. Free demo in 48 hours, live in 7–10 days.",
       },
-      { property: "og:image", content: "https://pixorrastudio.com/pixorra-mark.png" },
+      { property: "og:image", content: "https://www.pixorra.studio/pixorra-mark.png" },
       { property: "og:image:alt", content: "Pixorra Studio logo mark" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Pixorra — The Complete Growth System for Indian Businesses",
+        content: "Pixorra Studio | Websites, WhatsApp AI & Google Maps for local businesses",
       },
       {
         name: "twitter:description",
         content:
-          "AI automation, high-converting websites, funnels, WhatsApp systems & local SEO — all built to turn strangers into paying clients. Delivered in 7–10 days.",
+          "Websites that book customers, WhatsApp AI that replies in seconds and Google Maps setup for cafés, clinics, gyms, salons and shops. Built in Kolkata. Free demo in 48 hours, live in 7–10 days.",
       },
-      { name: "twitter:image", content: "https://pixorrastudio.com/pixorra-mark.png" },
+      { name: "twitter:image", content: "https://www.pixorra.studio/pixorra-mark.png" },
       { name: "twitter:image:alt", content: "Pixorra Studio logo mark" },
     ],
-    links: [{ rel: "canonical", href: "https://pixorrastudio.com" }],
+    links: [{ rel: "canonical", href: "https://www.pixorra.studio" }],
   }),
 });
 

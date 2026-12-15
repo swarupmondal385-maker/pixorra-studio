@@ -95,11 +95,11 @@ export function WorkShowcase() {
     <section id="work" className="bg-dotgrid py-14 md:py-32">
       <div className="reveal mx-auto max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">
         <p>
-          Every business is different. A café doesn’t sell like a clinic, a coaching centre doesn’t
-          sell like a jewellery store.
+          A café doesn’t sell like a clinic. A coaching centre doesn’t sell like a jewellery store.
+          (Obviously.)
         </p>
         <p className="mt-6">
-          Different customers. Different energy. Same level of care.{" "}
+          So every site gets its own personality. Same level of care.{" "}
           <span className="font-semibold text-ink">See it yourself :)</span>
         </p>
       </div>

@@ -36,7 +36,7 @@ export function FAQCompact() {
             <span className="h-px flex-1 bg-ink/10" />
           </div>
           <h2 className="mt-4 font-display text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-ink md:text-5xl">
-            Questions? <span className="text-ink/35">Quick answers.</span>
+            Asked a lot. <span className="text-ink/35">Answered fast.</span>
           </h2>
           <a
             href="https://wa.me/918927840261?text=Hi%20Pixorra!%20I%20have%20a%20question."

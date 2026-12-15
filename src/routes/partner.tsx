@@ -45,13 +45,13 @@ export const Route = createFileRoute("/partner")({
       { name: "description", content: DESC },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
-      { property: "og:url", content: "https://pixorrastudio.com/partner" },
-      { property: "og:image", content: "https://pixorrastudio.com/pixorra-mark.png" },
+      { property: "og:url", content: "https://www.pixorra.studio/partner" },
+      { property: "og:image", content: "https://www.pixorra.studio/pixorra-mark.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
     ],
-    links: [{ rel: "canonical", href: "https://pixorrastudio.com/partner" }],
+    links: [{ rel: "canonical", href: "https://www.pixorra.studio/partner" }],
   }),
 });
 

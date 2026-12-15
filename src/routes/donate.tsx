@@ -18,7 +18,7 @@ export const Route = createFileRoute("/donate")({
           "Part of what Pixorra Studio earns goes to planting trees and feeding children. Small things, done every month.",
       },
       { property: "og:title", content: "Pixorra Cares" },
-      { property: "og:image", content: "https://pixorrastudio.com/donate/sapling.jpg" },
+      { property: "og:image", content: "https://www.pixorra.studio/donate/sapling.jpg" },
     ],
   }),
 });

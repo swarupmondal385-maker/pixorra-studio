@@ -11,7 +11,7 @@ export function TrustedBy() {
         <span className="h-px flex-1 bg-ink/10" />
       </div>
       <p className="reveal mx-auto mt-8 max-w-2xl px-5 text-xl leading-relaxed text-ink/80 md:text-2xl">
-        Trusted by a <span className="font-semibold text-ink">government university.</span>
+        Even a <span className="font-semibold text-ink">government university</span> said yes. 🎓
       </p>
 
       <div className="mx-auto mt-10 max-w-4xl px-3 md:px-8">
