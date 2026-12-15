@@ -37,6 +37,15 @@ const ROUNDS: Round[] = [
   },
 ];
 
+const PICS: Record<Biz["type"], string[]> = {
+  cafe: ["☕", "🍰", "🪴"],
+  clinic: ["🩺", "🛋️", "👩‍⚕️"],
+  gym: ["🏋️", "🧘", "🥤"],
+  salon: ["💇", "💅", "🪞"],
+  coaching: ["📚", "👩‍🏫", "🏆"],
+  shop: ["🛍️", "🧺", "🎁"],
+};
+
 /** Game 3: play the customer. Pick a shop, see why, then check which shop you are. */
 export function CustomerChoice({ biz, onDone }: { biz: Biz; onDone: (r: GameResult) => void }) {
   const info = BIZ[biz.type];
@@ -112,15 +121,26 @@ export function CustomerChoice({ biz, onDone }: { biz: Biz; onDone: (r: GameResu
                 picked === null ? "btn-lift hover:-rotate-1" : chosen ? "scale-[1.02] ring-4 ring-pixel-yellow" : "opacity-50"
               }`}
             >
-              <span
-                className={`block h-24 md:h-32 ${
-                  s.art === "photos"
-                    ? "bg-[linear-gradient(135deg,#ffb36b,#ff4fa3_55%,#7c5cff)]"
-                    : s.art === "none"
-                      ? "bg-[repeating-linear-gradient(45deg,#eee_0_10px,#f7f7f7_10px_20px)]"
-                      : "bg-[linear-gradient(135deg,#dbe9f5,#e8f1e4)]"
-                }`}
-              />
+              {s.art === "photos" ? (
+                <span className="grid h-24 grid-cols-3 gap-1 bg-ink/5 p-1 md:h-32">
+                  {PICS[biz.type].map((e, j) => (
+                    <span
+                      key={j}
+                      className={`grid place-items-center rounded-md text-2xl md:text-4xl ${["bg-[#ffd9a8]", "bg-[#ffc2dd]", "bg-[#cfe3ff]"][j]}`}
+                    >
+                      {e}
+                    </span>
+                  ))}
+                </span>
+              ) : s.art === "none" ? (
+                <span className="grid h-24 place-items-center bg-[repeating-linear-gradient(45deg,#eee_0_10px,#f7f7f7_10px_20px)] font-mono text-xs text-ink/40 md:h-32">
+                  no photos
+                </span>
+              ) : (
+                <span className="grid h-24 place-items-center bg-[linear-gradient(135deg,#dbe9f5,#e8f1e4)] text-3xl md:h-32 md:text-5xl">
+                  {info.emoji}
+                </span>
+              )}
               <span className="block p-3 md:p-4">
                 <span className="block truncate font-display text-base font-bold md:text-lg">{names[i]}</span>
                 <span className="mt-1 block text-xs font-semibold text-ink/65 md:text-sm">{s.line}</span>
@@ -132,7 +152,7 @@ export function CustomerChoice({ biz, onDone }: { biz: Biz; onDone: (r: GameResu
       {picked !== null && (
         <div className="pg-card-in mt-5 rounded-2xl border-2 border-ink bg-cream p-4 md:p-5">
           <p className="font-bold">
-            {picked ? `Same as most people: you went for ${r.win}. 👀` : `Interesting! Most people go for ${r.win}.`}
+            {picked ? `Good eye. You went for ${r.win}. 👀` : `Interesting! Plenty of customers would go for ${r.win} instead.`}
           </p>
           <p className="mt-2 text-ink/70">Now flip it. {r.ask}</p>
           <div className="mt-3 flex gap-3">
