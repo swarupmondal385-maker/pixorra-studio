@@ -851,6 +851,106 @@ function Confetti() {
   );
 }
 
+/* ---------------- Business score + report card ---------------- */
+const BADGES: Record<GameId, { emoji: string; name: string }> = {
+  score: { emoji: "📈", name: "Self-aware" },
+  race: { emoji: "⚡", name: "Speed demon" },
+  missed: { emoji: "🧮", name: "Money brain" },
+  catch: { emoji: "🧲", name: "Customer magnet" },
+  persona: { emoji: "🎭", name: "Know thyself" },
+};
+
+/** 0-1000 points from whatever games are done. Higher means a healthier business online. */
+function bizPoints(r: Partial<Record<GameId, number>>) {
+  let pts = 0;
+  if (r.score !== undefined) pts += r.score * 4; // up to 400
+  if (r.race !== undefined) pts += Math.max(0, Math.min(200, Math.round(260 - r.race / 5))); // fast = more
+  if (r.catch !== undefined) pts += Math.min(200, r.catch * 8);
+  if (r.missed !== undefined) pts += Math.max(0, 100 - Math.round(r.missed / 2000));
+  if (r.persona !== undefined) pts += 100;
+  return Math.round(pts);
+}
+const RANKS = [
+  { min: 0, name: "Hidden gem", tag: "Great business, nobody can find it yet." },
+  { min: 300, name: "Street favourite", tag: "Locals love you. Google doesn't know yet." },
+  { min: 550, name: "Neighbourhood hero", tag: "You're close. A few fixes and you lead the area." },
+  { min: 780, name: "City legend", tag: "You're ahead. Time to make it automatic." },
+];
+const rankFor = (p: number) => [...RANKS].reverse().find((r) => p >= r.min)!;
+
+function useCountUp(target: number) {
+  const [v, setV] = useState(target);
+  const from = useRef(target);
+  useEffect(() => {
+    const start = performance.now();
+    const a = from.current;
+    let raf = 0;
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - start) / 900);
+      setV(Math.round(a + (target - a) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else from.current = target;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return v;
+}
+
+function ReportCard({ r, pts }: { r: Partial<Record<GameId, number>>; pts: number }) {
+  const grade = (v: number) => (v >= 80 ? "A" : v >= 60 ? "B" : v >= 40 ? "C" : "D");
+  const rows: [string, number][] = [
+    ["Online presence", r.score ?? 0],
+    ["Reply speed", r.race !== undefined ? Math.max(0, Math.min(100, Math.round(130 - r.race / 10))) : 0],
+    ["Catching customers", r.catch !== undefined ? Math.min(100, r.catch * 4) : 0],
+    ["Money kept", r.missed !== undefined ? Math.max(0, 100 - Math.round(r.missed / 1000)) : 0],
+  ];
+  const needsMax = pts < 550;
+  const pick = needsMax
+    ? { name: "Growth Max", price: "₹29,999", why: "You need the full machine: website, Maps, WhatsApp AI, automations and booking, all at once." }
+    : { name: "Growth", price: "₹19,999", why: "Your base is good. A sharp website, Maps and WhatsApp AI will close the gaps." };
+  return (
+    <div className="pg-card-in mt-6 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-white shadow-[8px_8px_0_0_#111]">
+      <div className="flex items-center gap-1.5 border-b-2 border-ink bg-[#fffbe0] px-4 py-2.5">
+        <span className="os-dot bg-pixel-pink" />
+        <span className="os-dot bg-pixel-yellow" />
+        <span className="os-dot bg-pixel-green" />
+        <span className="mx-auto pr-10 font-mono text-xs font-semibold text-ink/55">your-business-report.pdf</span>
+      </div>
+      <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.1fr] md:p-8">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">Report card</p>
+          <ul className="mt-3 space-y-2.5">
+            {rows.map(([label, v]) => (
+              <li key={label} className="flex items-center gap-3">
+                <span className="w-36 shrink-0 text-sm font-semibold text-ink/70">{label}</span>
+                <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-ink/10">
+                  <span className="block h-full rounded-full bg-[linear-gradient(90deg,#ff4fa3,#ffcc00,#34c759)]" style={{ width: `${Math.max(6, v)}%` }} />
+                </span>
+                <span className={`grid h-8 w-8 place-items-center rounded-lg border-2 border-ink font-display text-sm font-bold ${v >= 60 ? "bg-[#d9fdd3]" : "bg-[#ffe3f0]"}`}>{grade(v)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-[1.25rem] border-2 border-ink bg-pixel-yellow p-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/55">Our pick for you</p>
+          <p className="mt-2 font-display text-3xl font-bold leading-none">{pick.name}</p>
+          <p className="mt-1 font-display text-lg font-bold text-ink/70">{pick.price} one-time</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/75">{pick.why}</p>
+          <a
+            href={calBookingUrl}
+            {...calDataAttributes}
+            className="btn-lift mt-4 flex h-12 items-center justify-center gap-2 rounded-full border-2 border-ink bg-white font-bold shadow-pixel"
+          >
+            Claim my free demo <ArrowRight className="h-4 w-4" />
+          </a>
+          <p className="mt-2 text-center text-xs font-semibold text-ink/55">Free demo site in 48 hours. Pay only if you love it.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function PlaygroundPage() {
   useReveal();
   const [game, setGame] = useState<GameId>("score");
@@ -860,6 +960,19 @@ function PlaygroundPage() {
   const allDone = doneCount === GAMES.length;
 
   const finish = (id: GameId) => (v: number) => setResults((r) => ({ ...r, [id]: v }));
+  const pts = bizPoints(results);
+  const shown = useCountUp(pts);
+  const rank = rankFor(pts);
+  const [best, setBest] = useState(0);
+  useEffect(() => {
+    setBest(Number(localStorage.getItem("pg-best") || 0));
+  }, []);
+  useEffect(() => {
+    if (allDone && pts > best) {
+      localStorage.setItem("pg-best", String(pts));
+      setBest(pts);
+    }
+  }, [allDone, pts, best]);
   // stable callbacks so child effects don't loop
   const onScore = useMemo(() => finish("score"), []);
   const onRace = useMemo(() => finish("race"), []);
@@ -892,14 +1005,22 @@ function PlaygroundPage() {
               <span className="text-ink/35">See how much your business can grow.</span>
             </h1>
 
-            {/* XP bar */}
-            <div className="reveal mt-8 flex items-center gap-4 rounded-[1.5rem] border-2 border-ink bg-white p-4 shadow-pixel">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#ffcc00] text-xl shadow-[inset_0_-2px_0_rgba(0,0,0,0.15)]">
-                {allDone ? "🏆" : "⭐"}
-              </span>
-              <div className="flex-1">
+            {/* Score HUD: live business score, rank, XP and badges */}
+            <div className="reveal mt-8 grid gap-3 md:grid-cols-[1.1fr_1fr]">
+              <div className="relative overflow-hidden rounded-[1.5rem] border-2 border-ink bg-ink p-5 text-white shadow-pixel">
+                <div aria-hidden className="pg-scan pointer-events-none absolute inset-0" />
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/55">Business score</p>
+                <div className="mt-1 flex items-end gap-3">
+                  <span key={pts} className="pg-bump font-display text-6xl font-bold tabular-nums leading-none text-[#ffcc00]">{shown}</span>
+                  <span className="pb-1 font-mono text-sm text-white/50">/ 1000</span>
+                </div>
+                <p className="mt-2 font-display text-lg font-bold">{doneCount ? rank.name : "Play to find out"}</p>
+                <p className="text-sm text-white/60">{doneCount ? rank.tag : "Every game adds points. Can you reach City legend?"}</p>
+                {best > 0 && <p className="mt-2 font-mono text-[11px] text-white/45">your best: {best}</p>}
+              </div>
+              <div className="rounded-[1.5rem] border-2 border-ink bg-white p-4 shadow-pixel">
                 <div className="flex items-center justify-between text-sm font-bold">
-                  <span>{allDone ? "Playground champion!" : `Level ${doneCount + 1}`}</span>
+                  <span>{allDone ? "Playground champion! 🏆" : `Level ${doneCount + 1} of ${GAMES.length}`}</span>
                   <span className="tabular-nums text-ink/55">
                     {xp} / {GAMES.length * XP_PER_GAME} XP
                   </span>
@@ -909,6 +1030,23 @@ function PlaygroundPage() {
                     className="h-full rounded-full bg-[linear-gradient(90deg,#ff4fa3,#ffcc00,#34c759)] transition-all duration-700"
                     style={{ width: `${(xp / (GAMES.length * XP_PER_GAME)) * 100}%` }}
                   />
+                </div>
+                <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">Badges</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {GAMES.map((g) => {
+                    const got = results[g.id] !== undefined;
+                    return (
+                      <span
+                        key={g.id}
+                        title={BADGES[g.id].name}
+                        className={`grid h-11 w-11 place-items-center rounded-xl border-2 text-xl transition-all ${
+                          got ? "pg-badge-in border-ink bg-[#fffbe0] shadow-[2px_2px_0_0_#111]" : "border-dashed border-ink/20 bg-ink/5 grayscale opacity-40"
+                        }`}
+                      >
+                        {got ? BADGES[g.id].emoji : "?"}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -961,8 +1099,8 @@ function PlaygroundPage() {
               </div>
               {results[game] !== undefined && !allDone && (
                 <div className="relative mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-ink/10 pt-5">
-                  <span className="text-sm font-bold text-[#34c759]">
-                    +{XP_PER_GAME} XP earned 🎉
+                  <span className="pg-badge-in text-sm font-bold text-[#34c759]">
+                    +{XP_PER_GAME} XP · {BADGES[game].emoji} {BADGES[game].name} badge unlocked 🎉
                   </span>
                   <button
                     type="button"
@@ -978,6 +1116,8 @@ function PlaygroundPage() {
               )}
             </div>
 
+            {doneCount >= 3 && <ReportCard r={results} pts={pts} />}
+
             {/* Reward / CTA */}
             <div
               className={`mt-6 rounded-[1.75rem] border-2 border-ink p-6 shadow-pixel transition-colors md:p-8 ${
@@ -990,7 +1130,7 @@ function PlaygroundPage() {
                   <p className="font-display text-2xl font-bold leading-tight">
                     {allDone
                       ? "You finished the Playground!"
-                      : "Finish all 5 to unlock your growth plan."}
+                      : doneCount >= 3 ? "Your report card is ready above. Finish all 5 to max your score." : `Play ${3 - doneCount} more to unlock your report card.`}
                   </p>
                   <p className="mt-1 text-ink/65">
                     {allDone
@@ -1008,7 +1148,7 @@ function PlaygroundPage() {
                   </a>
                   <a
                     href={`https://wa.me/918927840261?text=${encodeURIComponent(
-                      `Hi Pixorra! I played the Playground${summary ? `: ${summary}` : ""}. Can you help me grow?`,
+                      `Hi Pixorra! I played the Playground. My business score is ${pts}/1000 (${rank.name})${summary ? `: ${summary}` : ""}. Can you help me grow?`,
                     )}`}
                     target="_blank"
                     rel="noreferrer"

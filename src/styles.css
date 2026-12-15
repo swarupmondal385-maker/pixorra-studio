@@ -1420,3 +1420,46 @@ svg:not(.pixor-run) .pixor-frame-b { display: none; }
 .real-needle { animation: real-needle 3.2s ease-in-out infinite alternate; }
 @keyframes real-needle { from { left: 8%; } to { left: 88%; } }
 @media (prefers-reduced-motion: reduce) { .real-reel, .real-blink, .real-notes, .real-static, .real-thump, .real-needle { animation: none; } }
+
+/* ---------- solution "machine" (round 11) ---------- */
+.machine-wire { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1) .2s; }
+.machine.is-visible .machine-wire { stroke-dashoffset: 0; }
+.machine-flow { opacity: 0; animation: machine-flow 1.1s linear infinite; transition: opacity .4s 1.3s; }
+.machine.is-visible .machine-flow { opacity: .9; }
+@keyframes machine-flow { to { stroke-dashoffset: -40; } }
+.machine-tile { animation: machine-bob 5s ease-in-out infinite; }
+@keyframes machine-bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.machine-ring { background: conic-gradient(from 0deg, #ff4fa3, #ffcc00, #34c759, #3aa0ff, #a855f7, #ff4fa3); filter: blur(10px); opacity: .55; animation: machine-spin 6s linear infinite; }
+@keyframes machine-spin { to { transform: rotate(360deg); } }
+.machine-blink { animation: real-blink 1.4s steps(2) infinite; }
+.machine-drop { animation: machine-drop 2.4s cubic-bezier(.3,1.6,.5,1) infinite; }
+@keyframes machine-drop { 0%,60%,100% { transform: translate(-50%,0); } 30% { transform: translate(-50%,-8px); } }
+
+/* ---------- auto-rolling card row (round 11) ---------- */
+.roll-track { display: flex; width: max-content; gap: 1rem; animation: roll-x var(--roll-s, 38s) linear infinite; }
+.roll-wrap:hover .roll-track { animation-play-state: paused; }
+@keyframes roll-x { to { transform: translateX(calc(-50% - 0.5rem)); } }
+.roll-wrap { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  .machine-tile, .machine-ring, .machine-flow, .machine-blink, .machine-drop, .roll-track { animation: none; }
+  .machine-wire { stroke-dashoffset: 0; }
+}
+.partner-pop { animation: partner-pop 2.8s ease-in-out infinite; display: inline-block; }
+@keyframes partner-pop { 0%,100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.05) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .partner-pop { animation: none; } }
+/* playground (round 11) */
+.pg-bump { animation: pg-bump .5s cubic-bezier(.3,1.8,.5,1); display: inline-block; }
+@keyframes pg-bump { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+.pg-badge-in { animation: pg-badge-in .6s cubic-bezier(.3,1.8,.5,1) both; }
+@keyframes pg-badge-in { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: scale(1) rotate(0); } }
+.pg-card-in { animation: pg-card-in .7s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes pg-card-in { 0% { opacity: 0; transform: translateY(30px) rotate(-2deg) scale(.96); } 100% { opacity: 1; transform: none; } }
+.pg-scan { background: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, transparent 2px 4px); }
+@media (prefers-reduced-motion: reduce) { .pg-bump, .pg-badge-in, .pg-card-in { animation: none; } }
+.playduo-count { animation: playduo-count 1.6s steps(1) infinite; }
+@keyframes playduo-count { 0% { opacity: 1; } 50% { opacity: .35; } }
+.playduo-badge { animation: playduo-badge 2.6s ease-in-out infinite; }
+@keyframes playduo-badge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px) rotate(-6deg); } }
+.playduo-heart { animation: playduo-heart 1.4s ease-in-out infinite; }
+@keyframes playduo-heart { 0%,100% { transform: translateX(-50%) scale(1); } 15% { transform: translateX(-50%) scale(1.15); } 30% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .playduo-count, .playduo-badge, .playduo-heart { animation: none; } }

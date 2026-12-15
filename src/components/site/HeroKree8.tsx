@@ -54,32 +54,90 @@ export function HeroKree8() {
       <DesktopMobile />
       <Desktop />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-2 text-center sm:pt-6 md:px-10 md:pt-8 lg:max-w-[46rem] lg:pt-24 xl:pt-32 2xl:max-w-4xl">
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-2 text-center sm:pt-6 md:px-10 md:pt-8 lg:max-w-[46rem] lg:pt-10 xl:pt-12 2xl:max-w-4xl">
         <p className="reveal">
           <span className="os-kicker">
             Built in Kolkata <span className="text-ink/25">·</span> Demo in 48 hours
           </span>
         </p>
 
-        <h1 className="reveal mt-6 font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl md:text-[4.4rem]">
-          The{" "}
-          <span className="relative mx-[0.06em] inline-block h-[0.92em] w-[0.92em] overflow-hidden rounded-[0.24em] border-2 border-ink bg-pixel-yellow align-[-0.1em] shadow-[3px_3px_0_0_#111]">
-            <img
-              src="/mascot/pixor-wave-white.webp"
-              alt=""
-              className="absolute inset-0 m-auto h-[86%] w-[86%] object-contain"
-            />
-          </span>{" "}
-          studio <span className="text-ink/35">for local businesses who simply</span> can’t afford
-          to be ignored.
-        </h1>
+        {/* The Pixorra story, first thing every visitor sees */}
+        <div className="reveal relative z-10 mx-auto mt-5 w-full max-w-[44rem] md:mt-8 lg:max-w-[38rem] xl:max-w-[40rem]">
+          <div
+            aria-hidden
+            className="glow-breathe pointer-events-none absolute inset-x-[8%] top-[10%] bottom-[18%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(255,79,163,0.35),transparent),radial-gradient(closest-side,rgba(34,211,238,0.35),transparent)] bg-[length:60%_100%,60%_100%] bg-[position:0%_50%,100%_50%] bg-no-repeat blur-3xl"
+          />
+          <div
+            ref={wrap}
+            className="relative overflow-hidden rounded-[1.25rem] border-2 border-ink bg-ink shadow-[8px_8px_0_0_#111] md:rounded-[1.5rem]"
+          >
+            <div className="flex h-9 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
+              <span className="os-dot bg-pixel-pink" />
+              <span className="os-dot bg-pixel-yellow" />
+              <span className="os-dot bg-pixel-green" />
+              <span className="mx-auto pr-12 font-mono text-xs font-semibold text-ink/55">
+                the-pixorra-story.mp4
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={playing ? "Pause video" : "Play video"}
+              className="group relative block w-full"
+            >
+              <video
+                ref={video}
+                src="/videos/pixorra-promo.mp4"
+                poster="/videos/pixorra-promo-poster.jpg"
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
+                className="aspect-video w-full object-cover"
+              />
+              {!playing && (
+                <span className="absolute inset-0 grid place-items-center bg-ink/10">
+                  <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-ink bg-white shadow-pixel transition-transform group-hover:scale-110 md:h-20 md:w-20">
+                    <Play className="ml-1 h-7 w-7 text-ink" fill="currentColor" />
+                  </span>
+                </span>
+              )}
+            </button>
+            <div className="flex items-center gap-2 border-t-2 border-ink bg-white px-3 py-2.5 md:px-4">
+              <button
+                type="button"
+                onClick={toggle}
+                aria-label={playing ? "Pause" : "Play"}
+                className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-cream"
+              >
+                {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 text-sm font-bold"
+              >
+                {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+                {muted ? "Tap for sound" : "Mute"}
+              </button>
+              <span className="ml-auto hidden text-sm font-semibold text-ink/50 sm:block">
+                The Pixorra story · 1:45
+              </span>
+              <button
+                type="button"
+                onClick={fullscreen}
+                aria-label="Full screen"
+                className="ml-auto grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-cream sm:ml-2"
+              >
+                <Maximize2 className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
 
-        <p className="reveal mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl">
-          Websites, WhatsApp AI and Google visibility that turn local searches into paying
-          customers. Live in 7–10 days.
-        </p>
-
-        <div className="reveal mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:gap-5">
+        <div className="reveal mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:gap-5 md:mt-8">
           <div>
             <a
               href={calBookingUrl}
@@ -101,83 +159,26 @@ export function HeroKree8() {
             <p className="mt-2 text-xs text-ink/45">Live sites for cafés, clinics, gyms.</p>
           </div>
         </div>
-      </div>
-
-      {/* Big video with a soft glow behind it */}
-      <div className="reveal relative z-10 mx-auto mt-14 max-w-6xl px-3 pb-20 sm:px-5 md:mt-16 md:px-10 md:pb-28">
-        <div
-          aria-hidden
-          className="glow-breathe pointer-events-none absolute inset-x-[8%] top-[10%] bottom-[18%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(255,79,163,0.35),transparent),radial-gradient(closest-side,rgba(34,211,238,0.35),transparent)] bg-[length:60%_100%,60%_100%] bg-[position:0%_50%,100%_50%] bg-no-repeat blur-3xl"
-        />
-        <div
-          ref={wrap}
-          className="relative overflow-hidden rounded-[1.25rem] border-2 border-ink bg-ink shadow-[8px_8px_0_0_#111] md:rounded-[1.5rem]"
-        >
-          <div className="flex h-9 items-center gap-1.5 border-b-2 border-ink bg-[#f4f2ec] px-3.5">
-            <span className="os-dot bg-pixel-pink" />
-            <span className="os-dot bg-pixel-yellow" />
-            <span className="os-dot bg-pixel-green" />
-            <span className="mx-auto pr-12 font-mono text-xs font-semibold text-ink/55">
-              the-pixorra-story.mp4
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={toggle}
-            aria-label={playing ? "Pause video" : "Play video"}
-            className="group relative block w-full"
-          >
-            <video
-              ref={video}
-              src="/videos/pixorra-promo.mp4"
-              poster="/videos/pixorra-promo-poster.jpg"
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              onPlay={() => setPlaying(true)}
-              onPause={() => setPlaying(false)}
-              className="aspect-video w-full object-cover"
+        <h1 className="reveal mt-14 md:mt-16 font-display text-[2.35rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl md:text-[4.4rem] lg:text-[3.7rem] xl:text-[4.1rem]">
+          The{" "}
+          <span className="relative mx-[0.06em] inline-block h-[0.92em] w-[0.92em] overflow-hidden rounded-[0.24em] border-2 border-ink bg-pixel-yellow align-[-0.1em] shadow-[3px_3px_0_0_#111]">
+            <img
+              src="/mascot/pixor-wave-white.webp"
+              alt=""
+              className="absolute inset-0 m-auto h-[86%] w-[86%] object-contain"
             />
-            {!playing && (
-              <span className="absolute inset-0 grid place-items-center bg-ink/10">
-                <span className="grid h-16 w-16 place-items-center rounded-full border-2 border-ink bg-white shadow-pixel transition-transform group-hover:scale-110 md:h-20 md:w-20">
-                  <Play className="ml-1 h-7 w-7 text-ink" fill="currentColor" />
-                </span>
-              </span>
-            )}
-          </button>
-          <div className="flex items-center gap-2 border-t-2 border-ink bg-white px-3 py-2.5 md:px-4">
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={playing ? "Pause" : "Play"}
-              className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-cream"
-            >
-              {playing ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
-            </button>
-            <button
-              type="button"
-              onClick={toggleMute}
-              className="inline-flex h-10 items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 text-sm font-bold"
-            >
-              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-              {muted ? "Tap for sound" : "Mute"}
-            </button>
-            <span className="ml-auto hidden text-sm font-semibold text-ink/50 sm:block">
-              The Pixorra story · 1:45
-            </span>
-            <button
-              type="button"
-              onClick={fullscreen}
-              aria-label="Full screen"
-              className="ml-auto grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-cream sm:ml-2"
-            >
-              <Maximize2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+          </span>{" "}
+          studio <span className="text-ink/35">for local businesses who simply</span> can’t afford
+          to be ignored.
+        </h1>
+
+        <p className="reveal mx-auto mt-5 max-w-xl text-lg leading-relaxed text-ink/65 md:text-xl">
+          Websites, WhatsApp AI and Google visibility that turn local searches into paying
+          customers. Live in 7–10 days.
+        </p>
+
       </div>
+      <div className="h-16 md:h-24" />
     </section>
   );
 }

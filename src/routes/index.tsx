@@ -11,6 +11,7 @@ import { ProcessFlow } from "@/components/site/ProcessFlow";
 import { ReviewsWindows } from "@/components/site/ReviewsWindows";
 import { DreamNotes } from "@/components/site/DreamNotes";
 import { Marquee } from "@/components/site/Marquee";
+import { PlayAndCares } from "@/components/site/PlayAndCares";
 
 import { FAQCompact } from "@/components/site/FAQCompact";
 import { TrustedBy } from "@/components/site/TrustedBy";
@@ -72,6 +73,7 @@ function Index() {
         <ProcessFlow />
         <PricingKree8 />
         <ReviewsWindows />
+        <PlayAndCares />
         <FAQCompact />
         <TrustedBy />
         <FinalNote />

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
-  BadgeCheck,
   Briefcase,
   Check,
   ChevronDown,
@@ -16,7 +15,6 @@ import {
   Send,
   Store,
   Users,
-  Video,
 } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -25,7 +23,6 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { MarkerHighlight } from "@/components/site/MarkerHighlight";
 import {
   MAX_REWARD,
-  PARTNER_REWARDS,
   inr,
   myCode,
   partnerCodeFor,
@@ -88,15 +85,14 @@ const WHO = [
 ];
 
 const HOW = [
-  ["Join", "Fill the short form. Your partner code appears right away, and you send it to us on WhatsApp so we can say hello."],
-  ["Introduce", "Mention Pixorra to a business owner, or share your personal link with them."],
-  ["Record it", "Add the business under “Introduce a business”, so the introduction is noted in your name."],
-  ["We take over", "We call them, build a free demo website in 48 hours and handle every conversation."],
-  ["We say thanks", "If they choose a website plan, your referral fee is transferred within 7 days of their payment."],
+  ["Join", "Fill the short form below. Your partner code (like P-RIYA-210) appears right away.", "You"],
+  ["Introduce", "Tell a business owner about Pixorra and add their name under “Introduce a business”.", "You"],
+  ["We do the rest", "We call them, build a free demo in 48 hours and handle every conversation.", "Pixorra"],
+  ["You get up to ₹10,000", "If they buy a website package, your fee is sent within 7 days of their payment.", "Pixorra"],
 ] as const;
 
 const RULES = [
-  "A referral fee applies when the business chooses a website plan (Growth or Growth Max). Calls, demos and the monthly content plan don't carry a fee.",
+  "A referral fee of up to ₹10,000 applies when the business buys a Pixorra website package. Calls, demos and the monthly content plan don't carry a fee.",
   "The fee is transferred once the client has paid in full. For EMI clients, half after the down payment and half after the sixth instalment.",
   "The first partner to record a business is credited with it for 90 days.",
   "The business must be new to Pixorra: not a current client, and not contacted by us in the last 60 days.",
@@ -110,11 +106,9 @@ const FAQS: [string, string][] = [
   ["Do I need to sell anything?", "No. You make the introduction; our team handles the conversation from there. Nobody has to be convinced."],
   ["Is this one of those schemes?", "No. There is nothing to buy, no team to build and no target to hit. It's a plain referral fee, the same way many agencies and professionals thank people who send good work their way."],
   ["Is there a joining fee?", "None, now or later."],
-  ["When is the fee transferred?", "Within 7 days of the client's full payment."],
+  ["How much do I get?", "Up to ₹10,000 for every business you introduce that buys a Pixorra website. It's sent within 7 days of their full payment."],
   ["Can I refer businesses outside Kolkata?", "Yes, anywhere in India. We work with businesses online too."],
-  ["What if two people introduce the same business?", "The first partner to record it in the form is credited."],
   ["Do I pay tax on this?", "It counts as your income. If your fees add up over the year, we may ask for your PAN to keep our records and any TDS rules in order."],
-  ["How many businesses can I introduce?", "As many as are a genuine fit. One warm introduction beats ten cold ones."],
 ];
 
 const BUSINESS_TYPES = [
@@ -141,11 +135,8 @@ function PartnerPage() {
         <Hero />
         <Who />
         <How />
-        <Earn />
-        <Kit />
-        <Rules />
-        <Faq />
         <Forms />
+        <Faq />
         <FooterKree8 />
         <FloatingWhatsApp />
       </main>
@@ -198,7 +189,7 @@ function Hero() {
             </a>
           </div>
           <ul className="reveal mt-7 flex flex-wrap gap-2">
-            {["Free to join", "No selling, no targets", "Fixed, transparent fees"].map((b) => (
+            {["Free to join", "No selling, no targets", "Paid within 7 days"].map((b) => (
               <li
                 key={b}
                 className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-white px-3 py-1 text-sm font-semibold text-ink/70"
@@ -217,28 +208,19 @@ function Hero() {
             loading="lazy"
             className="pointer-events-none absolute -top-[6.6rem] right-16 z-10 w-24 drop-shadow-[3px_3px_0_rgba(17,17,17,0.85)]"
           />
-          <div className="relative rounded-[2rem] border-2 border-ink bg-cream p-6 pt-7 shadow-pixel">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
-                Referral fee
-              </span>
-              <span className="rounded-full bg-pixel-green/20 px-2 py-0.5 text-[11px] font-bold text-ink/70">
-                Per client
-              </span>
+          <div className="relative overflow-hidden rounded-[2rem] border-2 border-ink bg-cream p-6 pt-7 text-center shadow-pixel">
+            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink/45">
+              Your thank-you, per client
+            </span>
+            <div className="mt-3 font-display text-[1.1rem] font-bold text-ink/60">up to</div>
+            <div className="partner-pop font-display text-[3.6rem] font-bold leading-none tracking-[-0.04em] text-ink">
+              {inr(MAX_REWARD)}
             </div>
-            <ul className="mt-5 space-y-3">
-              {PARTNER_REWARDS.map((r) => (
-                <li
-                  key={r.plan}
-                  className="flex items-center justify-between rounded-2xl border-2 border-ink bg-white px-4 py-3"
-                >
-                  <span className="text-sm font-semibold text-ink/70">{r.plan} client</span>
-                  <span className="font-display text-xl font-bold text-ink">+{inr(r.reward)}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 text-xs font-semibold text-ink/45">
-              Transferred within 7 days of the client's full payment.
+            <p className="mx-auto mt-4 max-w-[16rem] text-sm leading-relaxed text-ink/60">
+              For every business you introduce that buys a Pixorra website.
+            </p>
+            <p className="mt-4 inline-flex rounded-full bg-pixel-green/20 px-3 py-1 text-xs font-bold text-ink/70">
+              Sent within 7 days of their payment
             </p>
           </div>
         </div>
@@ -249,15 +231,18 @@ function Hero() {
 
 function Who() {
   return (
-    <section className="bg-cream py-20 md:py-28">
+    <section className="overflow-hidden bg-cream py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
         <Kicker>WHO IT'S FOR</Kicker>
         <H2>For people whose phone has a few business owners in it.</H2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {WHO.map(({ icon: Icon, title, text, tint }) => (
+      </div>
+      <div className="roll-wrap mt-10" style={{ ["--roll-s" as string]: "32s" }}>
+        <div className="roll-track py-2 pl-4">
+          {[...WHO, ...WHO].map(({ icon: Icon, title, text, tint }, i) => (
             <div
-              key={title}
-              className={`reveal rounded-[1.5rem] border-2 border-ink ${tint} p-5 shadow-pixel`}
+              key={i}
+              aria-hidden={i >= WHO.length}
+              className={`w-[17rem] shrink-0 rounded-[1.5rem] border-2 border-ink ${tint} p-5 shadow-pixel md:w-[19rem]`}
             >
               <span className="grid h-11 w-11 place-items-center rounded-2xl border-2 border-ink bg-white">
                 <Icon className="h-5 w-5 text-ink" />
@@ -274,35 +259,34 @@ function Who() {
 
 function How() {
   return (
-    <section id="how" className="scroll-mt-24 bg-background py-20 md:py-28">
+    <section id="how" className="scroll-mt-24 bg-background py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-5 md:px-10">
         <Kicker>HOW IT WORKS</Kicker>
-        <H2>Five steps. Yours take a few minutes.</H2>
-        <ol className="mt-10 grid gap-4 md:grid-cols-5">
-          {HOW.map(([title, text], i) => {
-            const yours = i < 3;
+        <H2>Four steps. Yours take a few minutes.</H2>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+          {HOW.map(([title, text, who], i) => {
+            const yours = who === "You";
+            const last = i === HOW.length - 1;
             return (
               <li
                 key={title}
                 className={`reveal relative rounded-[1.5rem] border-2 border-ink p-5 ${
-                  yours ? "bg-white shadow-pixel" : "bg-ink text-white"
+                  last ? "bg-pixel-yellow shadow-pixel" : yours ? "bg-white shadow-pixel" : "bg-ink text-white"
                 }`}
               >
-                <span
-                  className={`font-pixel text-[10px] ${yours ? "text-ink/45" : "text-white/60"}`}
-                >
+                <span className={`font-pixel text-[10px] ${yours || last ? "text-ink/45" : "text-white/60"}`}>
                   0{i + 1}
                 </span>
                 <h3 className="mt-3 font-display text-xl font-bold">{title}</h3>
-                <p className={`mt-1.5 text-sm leading-relaxed ${yours ? "text-ink/65" : "text-white/75"}`}>
+                <p className={`mt-1.5 text-sm leading-relaxed ${yours || last ? "text-ink/70" : "text-white/75"}`}>
                   {text}
                 </p>
                 <span
                   className={`mt-4 inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                    yours ? "bg-yellow-cta text-ink" : "bg-white/15 text-white"
+                    yours ? "bg-yellow-cta text-ink" : last ? "bg-white text-ink" : "bg-white/15 text-white"
                   }`}
                 >
-                  {yours ? "You" : "Pixorra"}
+                  {who}
                 </span>
               </li>
             );
@@ -313,103 +297,15 @@ function How() {
   );
 }
 
-function Earn() {
-  return (
-    <section className="bg-cream py-20 md:py-28">
-      <div className="mx-auto max-w-4xl px-5 md:px-10">
-        <Kicker>THE THANK-YOU</Kicker>
-        <H2>A fixed referral fee for every website client.</H2>
-        <div className="reveal mt-10 overflow-hidden rounded-[1.75rem] border-2 border-ink bg-white shadow-pixel">
-          {PARTNER_REWARDS.map((r, i) => (
-            <div
-              key={r.plan}
-              className={`flex flex-col gap-1 px-6 py-5 sm:flex-row sm:items-center sm:justify-between ${
-                i > 0 ? "border-t-2 border-ink/10" : ""
-              }`}
-            >
-              <div>
-                <div className="font-display text-xl font-bold text-ink">{r.plan} website</div>
-                <div className="text-sm text-ink/55">Client pays {inr(r.price)} one-time</div>
-              </div>
-              <div className="flex items-baseline gap-2">
-                <span className="text-sm font-semibold text-ink/50">Referral fee</span>
-                <span className="font-display text-3xl font-bold tracking-tight text-ink">
-                  {inr(r.reward)}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="reveal mt-5 text-center text-sm text-ink/55">
-          Fees apply to website plans only. The monthly content plan doesn't carry a fee.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-function Kit() {
-  const items = [
-    [BadgeCheck, "Your partner code and link", "Like P-RIYA-210: your name and the last 3 digits of your number, ready the moment you join. Anyone who opens your link is noted as your introduction."],
-    [MessageCircle, "Ready WhatsApp messages", "Short, polite introductions in Hinglish and English. Copy, paste, send."],
-    [Video, "The Pixorra promo video", "A 1:45 film that explains Pixorra better than any pitch could."],
-  ] as const;
-  return (
-    <section className="bg-background py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 md:px-10">
-        <Kicker>YOUR KIT</Kicker>
-        <H2>Everything you need for a good introduction.</H2>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {items.map(([Icon, title, text]) => (
-            <div
-              key={title}
-              className="reveal rounded-[1.5rem] border border-ink/10 bg-white p-6 shadow-[0_10px_40px_-18px_rgba(17,17,17,0.3)]"
-            >
-              <Icon className="h-6 w-6 text-pixel-pink" />
-              <h3 className="mt-4 font-display text-lg font-bold text-ink">{title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink/65">{text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Rules() {
-  return (
-    <section className="bg-cream py-20 md:py-28">
-      <div className="mx-auto max-w-3xl px-5 md:px-10">
-        <Kicker>THE FINE PRINT, IN LARGE PRINT</Kicker>
-        <H2>Clear, fair and written down.</H2>
-        <ol className="reveal mt-10 space-y-3">
-          {RULES.map((r, i) => (
-            <li
-              key={r}
-              className="flex gap-4 rounded-2xl border-2 border-ink/10 bg-white px-5 py-4 text-[15px] leading-relaxed text-ink/80"
-            >
-              <span className="font-pixel text-[10px] leading-[2.2] text-ink/40">{i + 1}</span>
-              {r}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 function Faq() {
   return (
-    <section className="bg-background py-20 md:py-28">
+    <section className="bg-cream py-14 md:py-20">
       <div className="mx-auto max-w-3xl px-5 md:px-10">
         <Kicker>QUESTIONS</Kicker>
         <H2>Good to know.</H2>
-        <div className="reveal mt-10 space-y-3">
+        <div className="reveal mt-8 space-y-3">
           {FAQS.map(([q, a]) => (
-            <details
-              key={q}
-              className="group rounded-2xl border-2 border-ink bg-white px-5 py-4 open:shadow-pixel"
-            >
+            <details key={q} className="group rounded-2xl border-2 border-ink bg-white px-5 py-4 open:shadow-pixel">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-bold text-ink [&::-webkit-details-marker]:hidden">
                 {q}
                 <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
@@ -417,6 +313,20 @@ function Faq() {
               <p className="mt-3 text-[15px] leading-relaxed text-ink/65">{a}</p>
             </details>
           ))}
+          <details id="rules" className="group rounded-2xl border-2 border-ink bg-pixel-yellow/40 px-5 py-4 open:shadow-pixel">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] font-bold text-ink [&::-webkit-details-marker]:hidden">
+              The partner rules (8 short ones)
+              <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180" />
+            </summary>
+            <ol className="mt-3 space-y-2">
+              {RULES.map((r, i) => (
+                <li key={r} className="flex gap-3 text-[15px] leading-relaxed text-ink/75">
+                  <span className="font-pixel text-[9px] leading-[2.4] text-ink/40">{i + 1}</span>
+                  {r}
+                </li>
+              ))}
+            </ol>
+          </details>
         </div>
       </div>
     </section>
@@ -508,7 +418,7 @@ const friendly: Record<string, string> = {
 function Forms() {
   const [tab, setTab] = useState<"apply" | "refer">("apply");
   return (
-    <section id="apply" className="bg-dotgrid scroll-mt-20 py-20 md:py-28">
+    <section id="apply" className="bg-dotgrid scroll-mt-20 py-14 md:py-20">
       <span id="refer" className="block scroll-mt-20" />
       <div className="mx-auto max-w-3xl px-5 md:px-10">
         <Kicker>JOIN THE PROGRAM</Kicker>
@@ -826,7 +736,7 @@ function ApplyForm() {
           I am 18 or older.
         </Tick>
         <Tick name="p-agree" checked={f.agree} onChange={(v) => set("agree", v)} error={err("agree")}>
-          I agree to the partner rules above, and to Pixorra keeping these details to run the
+          I agree to the partner rules (in the questions below), and to Pixorra keeping these details to run the
           program. We never share them.
         </Tick>
       </div>
@@ -933,7 +843,7 @@ function ReferForm() {
         </Tick>
       </div>
       <div className="flex items-center gap-2 text-xs text-ink/50">
-        <IndianRupee className="h-3.5 w-3.5" /> A referral fee applies when they choose a website plan.
+        <IndianRupee className="h-3.5 w-3.5" /> You get up to ₹10,000 if they buy a Pixorra website.
         The first partner to record a business is credited for 90 days.
       </div>
       <SubmitButton status={status}>Register business</SubmitButton>

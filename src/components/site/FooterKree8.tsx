@@ -196,7 +196,7 @@ export function FooterKree8() {
                 <Gauge className="h-6 w-6 text-pixel-pink" />
               </div>
               <p className="mt-4 font-display text-2xl font-bold leading-tight text-ink">
-                Play 3 games. Get your growth score.
+                Play 5 games. Get your business score.
               </p>
               <p className="mt-2 flex-1 text-sm text-ink/65">
                 How easy are you to find? How fast do you reply? Find out in 2 minutes.

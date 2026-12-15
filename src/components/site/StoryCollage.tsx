@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, Check, MapPin, Play, Plus, Star } from "lucide-react";
+import { ArrowRight, Check, MapPin, Play, Plus } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -62,207 +62,148 @@ const DETAILS: Record<K, { title: string; hook: string; get: string[]; tint: str
   },
 };
 
-const Hint = () => (
-  <span className="pointer-events-none absolute -bottom-3 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-[10px] font-bold text-ink opacity-90 shadow-[2px_2px_0_0_#111] transition-transform group-hover:-translate-y-0.5 md:text-[11px]">
-    <Plus className="h-3 w-3" /> What you get
-  </span>
-);
+const TILES: {
+  k: K;
+  label: string;
+  sub: string;
+  bg: string;
+  pos: string;
+  delay: string;
+}[] = [
+  { k: "website", label: "Website", sub: "that sells", bg: "bg-[#ffe3f0]", pos: "md:left-0 md:top-0", delay: "0s" },
+  { k: "whatsapp", label: "WhatsApp AI", sub: "replies 24/7", bg: "bg-[#dcfbdc]", pos: "md:right-0 md:top-0", delay: "0.8s" },
+  { k: "maps", label: "Google Maps", sub: "found nearby", bg: "bg-[#dff1ff]", pos: "md:left-0 md:bottom-0", delay: "1.6s" },
+  { k: "reel", label: "Reels", sub: "that get calls", bg: "bg-[#fff6c9]", pos: "md:right-0 md:bottom-0", delay: "2.4s" },
+];
 
-const Tape = ({ className = "" }: { className?: string }) => (
-  <span
-    aria-hidden
-    className={`absolute h-6 w-20 bg-pixel-yellow/70 shadow-sm ring-1 ring-ink/10 ${className}`}
-  />
-);
-const Pin = ({ className = "" }: { className?: string }) => (
-  <span
-    aria-hidden
-    className={`absolute grid h-6 w-6 place-items-center rounded-full border-2 border-ink bg-pixel-pink shadow-[2px_2px_0_0_#111] ${className}`}
-  >
-    <span className="h-1.5 w-1.5 rounded-full bg-white/80" />
-  </span>
-);
-const Clip = ({ className = "" }: { className?: string }) => (
-  <svg
-    aria-hidden
-    viewBox="0 0 24 48"
-    className={`absolute h-12 w-6 text-ink/60 ${className}`}
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-  >
-    <path d="M8 14v22a6 6 0 0 0 12 0V10a8 8 0 0 0-16 0v26" />
-  </svg>
-);
+function TileArt({ k }: { k: K }) {
+  if (k === "website")
+    return (
+      <div className="overflow-hidden rounded-lg border-2 border-ink bg-white">
+        <div className="flex items-center gap-1 border-b-2 border-ink bg-cream px-2 py-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-pixel-pink" />
+          <span className="h-1.5 w-1.5 rounded-full bg-pixel-yellow" />
+          <span className="h-1.5 w-1.5 rounded-full bg-pixel-green" />
+        </div>
+        <div className="space-y-1.5 p-2.5">
+          <div className="h-2.5 w-4/5 rounded bg-ink" />
+          <div className="h-2.5 w-3/5 rounded bg-ink" />
+          <div className="flex gap-1.5 pt-1">
+            <span className="machine-blink h-4 w-14 rounded-full border border-ink bg-yellow-cta" />
+            <span className="h-4 w-10 rounded-full border border-ink bg-white" />
+          </div>
+        </div>
+      </div>
+    );
+  if (k === "whatsapp")
+    return (
+      <div className="space-y-1.5 rounded-lg border-2 border-ink bg-[#efeae2] p-2.5 text-[10px] leading-snug">
+        <div className="mr-6 rounded-md rounded-tl-none bg-white px-2 py-1">Open today? 🙂</div>
+        <div className="ml-6 rounded-md rounded-tr-none bg-[#d9fdd3] px-2 py-1">Yes! Book 5pm? ✅</div>
+        <div className="os-typing inline-flex gap-1 rounded-md bg-white px-2 py-1.5">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+    );
+  if (k === "maps")
+    return (
+      <div className="relative h-[4.6rem] overflow-hidden rounded-lg border-2 border-ink bg-[#e8f1fb]">
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_47%,#fff_47%,#fff_53%,transparent_53%),linear-gradient(0deg,transparent_45%,#fff_45%,#fff_55%,transparent_55%)] bg-[length:46px_46px]" />
+        <MapPin className="machine-drop absolute left-1/2 top-2 h-7 w-7 -translate-x-1/2 fill-pixel-pink text-ink" />
+        <div className="absolute inset-x-2 bottom-1.5 flex items-center justify-between rounded bg-white px-1.5 py-0.5 text-[9px] font-bold">
+          You <span className="flex text-[#f5b301]">{"★★★★★"}</span>
+        </div>
+      </div>
+    );
+  return (
+    <div className="relative grid h-[4.6rem] place-items-center overflow-hidden rounded-lg border-2 border-ink bg-[linear-gradient(160deg,#ffe0f0,#fff3b8)]">
+      <img src="/mascot/pixor-peace-grey-hoodie.webp" alt="" loading="lazy" className="absolute bottom-0 h-[90%] object-contain" />
+      <span className="relative grid h-8 w-8 place-items-center rounded-full border-2 border-ink bg-white/90">
+        <Play className="ml-0.5 h-4 w-4" fill="currentColor" />
+      </span>
+      <span className="absolute left-1.5 top-1.5 rounded-full bg-ink px-1.5 py-0.5 font-pixel text-[6px] text-white">4K</span>
+    </div>
+  );
+}
 
-/** "Solution" collage: four different deliverables as pinned frames, plus Pixor peeking in. */
+/** "Solution": one Pixorra hub, four parts wired into it. Tap a part to see what you get. */
 export function StoryCollage() {
   const [open, setOpen] = useState<K | null>(null);
   const d = open ? DETAILS[open] : null;
   return (
-    <div className="reveal relative mx-auto mt-12 max-w-4xl px-5 md:px-8">
-      <div className="grid grid-flow-row-dense grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-12 md:gap-6">
-        {/* Website */}
-        <button
-          type="button"
-          onClick={() => setOpen("website")}
-          aria-label="See what you get: website"
-          data-k="website"
-          className="collage-card group text-left relative -rotate-3 md:col-span-5"
+    <div className="reveal machine relative mx-auto mt-12 max-w-4xl px-5 md:px-8">
+      <div className="relative md:h-[30rem]">
+        {/* wires: hub to every part, with data dots running along them */}
+        <svg
+          aria-hidden
+          viewBox="0 0 800 480"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
         >
-          <Pin className="-top-3 right-6" />
-          <div className="rounded-2xl border-2 border-ink bg-white p-2.5 shadow-pixel">
-            <div className="overflow-hidden rounded-xl border-2 border-ink/80">
-              <div className="flex items-center gap-1 bg-cream px-2 py-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-pixel-pink" />
-                <span className="h-1.5 w-1.5 rounded-full bg-pixel-yellow" />
-                <span className="h-1.5 w-1.5 rounded-full bg-pixel-green" />
-                <span className="ml-1.5 h-2 flex-1 rounded-full bg-white" />
-              </div>
-              <div className="space-y-2 bg-[#fff6fb] p-3 md:p-4">
-                <div className="h-2 w-12 rounded-full bg-pixel-pink/60" />
-                <div className="h-3.5 w-11/12 rounded bg-ink" />
-                <div className="h-3.5 w-3/4 rounded bg-ink" />
-                <div className="h-2 w-2/3 rounded-full bg-ink/15" />
-                <div className="flex gap-1.5 pt-1">
-                  <span className="h-5 w-16 rounded-full border border-ink bg-yellow-cta" />
-                  <span className="h-5 w-12 rounded-full border border-ink bg-white" />
-                </div>
-                <div className="grid grid-cols-3 gap-1.5 pt-1">
-                  <span className="h-8 rounded-md bg-pixel-cyan/30" />
-                  <span className="h-8 rounded-md bg-pixel-yellow/40" />
-                  <span className="h-8 rounded-md bg-pixel-purple/25" />
-                </div>
-              </div>
-            </div>
-            <span className="mt-2.5 block text-center font-hand text-lg text-ink">
-              A website that sells
-            </span>
-          </div>
-          <Hint />
-        </button>
+          {[
+            "M400 240 C 330 240, 300 110, 190 110",
+            "M400 240 C 470 240, 500 110, 610 110",
+            "M400 240 C 330 240, 300 370, 190 370",
+            "M400 240 C 470 240, 500 370, 610 370",
+          ].map((path, i) => (
+            <g key={i}>
+              <path d={path} fill="none" stroke="#111" strokeWidth="3" strokeLinecap="round" className="machine-wire" />
+              <path d={path} fill="none" stroke="var(--pixel-pink)" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 14" className="machine-flow" />
+              <circle r="6" fill={["#ff4fa3", "#34c759", "#3aa0ff", "#ffcc00"][i]} stroke="#111" strokeWidth="2">
+                <animateMotion dur={`${2.4 + i * 0.3}s`} repeatCount="indefinite" path={path} keyPoints="1;0" keyTimes="0;1" calcMode="linear" />
+              </circle>
+            </g>
+          ))}
+        </svg>
 
-        {/* WhatsApp */}
-        <button
-          type="button"
-          onClick={() => setOpen("whatsapp")}
-          aria-label="See what you get: whatsapp"
-          data-k="whatsapp"
-          className="collage-card group text-left relative rotate-2 md:col-span-4 md:mt-6"
-          style={{ animationDelay: "0.6s" }}
-        >
-          <Clip className="-top-6 left-5 rotate-[-12deg]" />
-          <div className="rounded-2xl border-2 border-ink bg-[#e9fbe9] p-3 shadow-pixel">
-            <div className="space-y-2 text-[11px] leading-snug md:text-xs">
-              <div className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm bg-white px-3 py-2 shadow-sm">
-                Hi! Are you open today? 🙂
-              </div>
-              <div className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm bg-[#d2f7c6] px-3 py-2 shadow-sm">
-                Yes! 10am–8pm. Want me to book you a slot?
-                <span className="ml-1 inline-flex translate-y-0.5 text-[#34b7f1]">
-                  <Check className="h-3 w-3" />
-                  <Check className="-ml-2 h-3 w-3" />
+        {/* the hub */}
+        <div className="relative z-10 mx-auto mb-8 w-52 md:absolute md:left-1/2 md:top-1/2 md:mb-0 md:-translate-x-1/2 md:-translate-y-1/2">
+          <div aria-hidden className="machine-ring absolute -inset-3 rounded-[2rem]" />
+          <div className="relative overflow-hidden rounded-[1.4rem] border-2 border-ink bg-white shadow-[6px_6px_0_0_#111]">
+            <div className="flex h-7 items-center gap-1 border-b-2 border-ink bg-cream px-2.5">
+              <span className="os-dot bg-pixel-pink" />
+              <span className="os-dot bg-pixel-yellow" />
+              <span className="os-dot bg-pixel-green" />
+              <span className="mx-auto pr-6 font-mono text-[10px] font-semibold text-ink/55">pixorra.os</span>
+            </div>
+            <div className="grid place-items-center bg-pixel-yellow px-3 pb-3 pt-2">
+              <img src="/mascot/pixor-wave-white.webp" alt="Pixor, the Pixorra mascot" className="os-wiggle h-24 object-contain" />
+              <p className="mt-1 text-center font-display text-sm font-bold leading-tight text-ink">
+                1 team. 1 number.
+                <br />
+                <span className="font-hand text-base font-normal">no more 5 vendors :)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* the four parts */}
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 md:contents">
+          {TILES.map((t) => (
+            <button
+              key={t.k}
+              type="button"
+              onClick={() => setOpen(t.k)}
+              aria-label={`See what you get: ${t.k}`}
+              data-k={t.k}
+              className={`machine-tile group relative z-10 text-left md:absolute md:w-[15.5rem] ${t.pos}`}
+              style={{ animationDelay: t.delay }}
+            >
+              <div className={`rounded-2xl border-2 border-ink p-2.5 shadow-[4px_4px_0_0_#111] transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:-rotate-1 group-hover:shadow-[7px_7px_0_0_#111] md:p-3 ${t.bg}`}>
+                <div className="mb-2 flex items-baseline justify-between gap-1">
+                  <span className="font-display text-[15px] font-bold leading-none text-ink md:text-lg">{t.label}</span>
+                  <span className="font-hand text-sm leading-none text-ink/70 md:text-base">{t.sub}</span>
+                </div>
+                <TileArt k={t.k} />
+                <span className="mt-2.5 inline-flex items-center gap-1 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-[10px] font-bold text-ink md:text-[11px]">
+                  <Plus className="h-3 w-3 transition-transform group-hover:rotate-90" /> What you get
                 </span>
               </div>
-              <div className="w-fit rounded-2xl rounded-bl-sm bg-white px-3 py-2 shadow-sm">
-                5pm please 🙏
-              </div>
-            </div>
-            <span className="mt-2.5 block text-center font-hand text-lg text-ink">
-              WhatsApp AI, 24/7
-            </span>
-          </div>
-          <Hint />
-        </button>
-
-        {/* Pixor sticker */}
-        <div className="relative order-last grid place-items-center md:order-none md:col-span-3 md:block">
-          <img
-            src="/mascot/pixor-lilac.webp"
-            alt="Pixor, the Pixorra mascot"
-            loading="lazy"
-            width={180}
-            height={180}
-            className="pixor-float h-36 w-36 rotate-6 object-contain md:absolute md:-top-4 md:left-2 md:h-40 md:w-40 drop-shadow-[4px_6px_0_rgba(17,17,17,0.15)]"
-          />
+            </button>
+          ))}
         </div>
-
-        {/* Google Maps */}
-        <button
-          type="button"
-          onClick={() => setOpen("maps")}
-          aria-label="See what you get: maps"
-          data-k="maps"
-          className="collage-card group text-left relative -rotate-2 md:col-span-4 md:col-start-2"
-          style={{ animationDelay: "1.1s" }}
-        >
-          <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
-          <div className="rounded-2xl border-2 border-ink bg-white p-3 shadow-pixel">
-            <div className="relative h-24 overflow-hidden rounded-xl bg-[#e8f4ff] md:h-28">
-              <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_47%,#fff_47%,#fff_53%,transparent_53%),linear-gradient(0deg,transparent_45%,#fff_45%,#fff_55%,transparent_55%)] bg-[length:60px_60px]" />
-              <MapPin className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-full fill-pixel-pink text-ink" />
-            </div>
-            <div className="mt-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-ink">Your Business</span>
-              <span className="flex text-pixel-yellow">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3 w-3 fill-current" />
-                ))}
-              </span>
-            </div>
-            <span className="mt-1.5 block text-center font-hand text-lg text-ink">
-              Found on Google Maps
-            </span>
-          </div>
-          <Hint />
-        </button>
-
-        {/* Sticky note */}
-        <div
-          className="collage-card relative col-span-1 self-center md:col-span-3 md:col-start-9 md:mt-10"
-          style={{ animationDelay: "2s" }}
-        >
-          <Tape className="-top-3 left-6 w-14 rotate-[8deg] bg-pixel-cyan/60" />
-          <div className="-rotate-3 rounded-sm border-2 border-ink bg-pixel-yellow p-4 shadow-pixel">
-            <p className="font-hand text-2xl leading-tight text-ink">
-              No more 5 vendors. Just 1 team :)
-            </p>
-            <p className="mt-2 font-hand text-lg text-ink/60">— Pixorra</p>
-          </div>
-        </div>
-
-        {/* Reel */}
-        <button
-          type="button"
-          onClick={() => setOpen("reel")}
-          aria-label="See what you get: reel"
-          data-k="reel"
-          className="collage-card group text-left relative col-span-1 rotate-3 md:col-span-3 md:col-start-6 md:-mt-6"
-          style={{ animationDelay: "1.6s" }}
-        >
-          <Pin className="-top-3 left-1/2 -translate-x-1/2 bg-pixel-cyan" />
-          <div className="rounded-[1.6rem] border-2 border-ink bg-ink p-1.5 shadow-pixel">
-            <div className="relative grid aspect-[9/13] place-items-center overflow-hidden rounded-[1.2rem] bg-[#fff1f7]">
-              <img
-                src="/mascot/pixor-peace-grey-hoodie.webp"
-                alt=""
-                loading="lazy"
-                className="absolute bottom-0 h-4/5 object-contain"
-              />
-              <span className="relative grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-white/90">
-                <Play className="ml-0.5 h-5 w-5" fill="currentColor" />
-              </span>
-              <span className="absolute left-2 top-2 rounded-full bg-ink px-2 py-0.5 font-pixel text-[7px] text-white">
-                4K · 60FPS
-              </span>
-            </div>
-          </div>
-          <span className="mt-2.5 block pb-4 text-center font-hand text-lg text-ink">
-            Reels that get calls
-          </span>
-          <Hint />
-        </button>
       </div>
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-md rounded-[1.75rem] border-2 border-ink p-0 shadow-[8px_8px_0_0_#111]">
