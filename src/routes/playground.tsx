@@ -76,7 +76,7 @@ function useCountUp(target: number) {
     const a = from.current;
     let raf = 0;
     const tick = (t: number) => {
-      const k = Math.min(1, (t - start) / 900);
+      const k = Math.max(0, Math.min(1, (t - start) / 900));
       setV(Math.round(a + (target - a) * (1 - Math.pow(1 - k, 3))));
       if (k < 1) raf = requestAnimationFrame(tick);
       else from.current = target;
@@ -254,6 +254,10 @@ function PlaygroundPage() {
     [],
   );
   const active = GAMES.find((g) => g.id === game)!;
+  const open = (id: GameId) => {
+    setGame(id);
+    requestAnimationFrame(() => document.getElementById("game")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  };
   const nextGame = GAMES.find((g) => !results[g.id] && g.id !== game);
 
   const summary = GAMES.map((g) => results[g.id]?.summary).filter(Boolean).join(", ");
@@ -271,7 +275,7 @@ function PlaygroundPage() {
             <br />
             the score only helps you :)
           </span>
-          <span aria-hidden className="pointer-events-none absolute left-[2%] top-[24rem] hidden -rotate-6 font-mono text-lg text-ink/50 xl:block">
+          <span aria-hidden className="pointer-events-none absolute left-[2%] top-[19rem] hidden -rotate-6 font-mono text-lg text-ink/50 2xl:block">
             ( •̀ ω •́ )✧
           </span>
 
@@ -338,7 +342,7 @@ function PlaygroundPage() {
                             type="button"
                             role="tab"
                             aria-selected={on}
-                            onClick={() => setGame(g.id)}
+                            onClick={() => open(g.id)}
                             className="group relative flex flex-col items-center gap-1.5 text-center"
                           >
                             <span
@@ -368,6 +372,7 @@ function PlaygroundPage() {
                 </div>
 
                 {/* Active game window */}
+                <div id="game" className="scroll-mt-24" />
                 <Win title={active.file} className="relative mt-6">
                   {allDone && <Confetti />}
                   <div key={game} className="step-swap relative p-5 md:p-8">
@@ -384,7 +389,7 @@ function PlaygroundPage() {
                       {nextGame ? (
                         <button
                           type="button"
-                          onClick={() => setGame(nextGame.id)}
+                          onClick={() => open(nextGame.id)}
                           className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-ink px-4 py-2 text-sm font-bold text-white"
                         >
                           Next: {nextGame.title} <ArrowRight className="h-4 w-4" />

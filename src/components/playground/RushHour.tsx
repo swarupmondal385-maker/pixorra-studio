@@ -25,14 +25,17 @@ export function RushHour({ biz, onDone }: { biz: Biz; onDone: (r: GameResult) =>
   const [now, setNow] = useState(0);
   const [res, setRes] = useState<{ caught: number; missed: number; score: number; leak: number; miss: number } | null>(null);
   const idRef = useRef(0);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   // game clock
   useEffect(() => {
     if (phase !== "play") return;
-    const start = performance.now();
+    rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    let start = -1;
     let nextSpawn = 400;
     let raf = 0;
     const tick = (t: number) => {
+      if (start < 0) start = t;
       const el = t - start;
       setNow(t);
       setLeft(Math.max(0, LENGTH - Math.floor(el / 1000)));
@@ -40,10 +43,12 @@ export function RushHour({ biz, onDone }: { biz: Biz; onDone: (r: GameResult) =>
         const pace = 1700 - Math.min(900, el / 25); // gets busier
         nextSpawn = el + pace * (0.7 + Math.random() * 0.6);
         const text = info.msgs[Math.floor(Math.random() * info.msgs.length)];
-        setMsgs((m) => [...m.slice(-7), { id: ++idRef.current, text, born: t, state: "wait" }]);
+        setMsgs((m) => [...m, { id: ++idRef.current, text, born: t, state: "wait" }]);
       }
       setMsgs((m) => m.map((x) => (x.state === "wait" && t - x.born > LIFE ? { ...x, state: "gone" } : x)));
       if (el >= LENGTH * 1000) {
+        // anyone still waiting when the rush ends has left too
+        setMsgs((m) => m.map((x) => (x.state === "wait" ? { ...x, state: "gone" } : x)));
         setPhase("honest");
         return;
       }
@@ -105,14 +110,14 @@ export function RushHour({ biz, onDone }: { biz: Biz; onDone: (r: GameResult) =>
 
   if (phase === "play")
     return (
-      <div className="grid gap-5 md:grid-cols-[1fr_15rem] md:items-start">
+      <div ref={rootRef} className="grid gap-5 md:grid-cols-[1fr_15rem] md:items-start">
         <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] border-[3px] border-ink bg-[#efe7dc] shadow-[6px_6px_0_0_#111]">
           <div className="flex items-center justify-between bg-[#075e54] px-4 py-3 text-white">
             <span className="text-sm font-bold">Your business 💬</span>
             <span className="font-mono text-xs tabular-nums">0:{String(left).padStart(2, "0")}</span>
           </div>
           <ul className="flex h-[22rem] flex-col justify-end gap-2 overflow-hidden p-3">
-            {msgs.map((m) => {
+            {msgs.slice(-6).map((m) => {
               const life = Math.max(0, 1 - (now - m.born) / LIFE);
               return (
                 <li key={m.id} className="rush-in">
